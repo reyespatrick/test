@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Trois modèles de sites vitrines pour artisans — maquettes de démonstration.">
+<title>Modèles de sites artisans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@700;800&family=Work+Sans:wght@400;500;600&display=swap">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* ---------------------------------------------------------------------------
+   Coque du catalogue — s'adapte au thème du lecteur.
+   Les trois modèles de sites, eux, gardent leur identité propre : le site d'un
+   artisan est une marque, il ne bascule pas en thème sombre.
+   --------------------------------------------------------------------------- */
+:root {
+  --shell-bg: #ECEDEF;
+  --shell-panel: #FFFFFF;
+  --shell-ink: #1C1F24;
+  --shell-muted: #5A6270;
+  --shell-line: #D3D6DB;
+  --shell-accent: #3B5BA5;
+  --shell-frame: #C9CDD4;
+  --shell-chrome: #DFE2E7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --shell-bg: #15171B;
+    --shell-panel: #1D2026;
+    --shell-ink: #E7E9EC;
+    --shell-muted: #969DA9;
+    --shell-line: #2E323A;
+    --shell-accent: #8AA6E8;
+    --shell-frame: #2E323A;
+    --shell-chrome: #23272E;
+  }
+}
+:root[data-theme="dark"] {
+  --shell-bg: #15171B;
+  --shell-panel: #1D2026;
+  --shell-ink: #E7E9EC;
+  --shell-muted: #969DA9;
+  --shell-line: #2E323A;
+  --shell-accent: #8AA6E8;
+  --shell-frame: #2E323A;
+  --shell-chrome: #23272E;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--shell-bg);
+  color: var(--shell-ink);
+  font-family: 'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 20px; padding-block: 56px 80px; }
+
+.eyebrow {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--shell-muted); margin: 0 0 14px;
+}
+.page-title {
+  font-family: 'Work Sans', sans-serif; font-weight: 600;
+  font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; letter-spacing: -.02em;
+  margin: 0 0 16px; text-wrap: balance;
+}
+.lede { font-size: 17px; color: var(--shell-muted); max-width: 62ch; margin: 0 0 28px; }
+
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.jump a {
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em;
+  text-decoration: none; color: var(--shell-ink);
+  border: 1px solid var(--shell-line); border-radius: 999px;
+  padding: 7px 14px; background: var(--shell-panel);
+  transition: border-color .15s, color .15s;
+}
+.jump a:hover { border-color: var(--shell-accent); color: var(--shell-accent); }
+.jump a:focus-visible { outline: 2px solid var(--shell-accent); outline-offset: 2px; }
+
+.note {
+  border-left: 3px solid var(--shell-accent);
+  background: var(--shell-panel);
+  padding: 14px 18px; margin: 0 0 48px;
+  font-size: 14px; color: var(--shell-muted); max-width: 68ch;
+}
+.note strong { color: var(--shell-ink); font-weight: 600; }
+
+/* --- Cadre navigateur : rappelle qu'un artisan = un domaine ---------------- */
+.model { margin-bottom: 72px; scroll-margin-top: 20px; }
+.model-head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin-bottom: 14px; }
+.model-num {
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500;
+  color: var(--shell-muted); letter-spacing: .1em;
+}
+.model-name { font-size: 20px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+.model-for { font-size: 14px; color: var(--shell-muted); }
+
+.frame {
+  border: 1px solid var(--shell-frame); border-radius: 10px; overflow: hidden;
+  background: var(--shell-panel); box-shadow: 0 18px 40px -28px rgba(0,0,0,.5);
+}
+.chrome {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--shell-chrome); padding: 9px 12px;
+  border-bottom: 1px solid var(--shell-frame);
+}
+.dots { display: flex; gap: 5px; flex-shrink: 0; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--shell-frame); display: block; }
+.url {
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--shell-muted);
+  background: var(--shell-panel); border-radius: 5px; padding: 4px 12px;
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Composants de site, pilotés par variables.
+   C'est le mécanisme réel de la plateforme : un thème, une palette par tenant
+   (colonne sites.palette), d'où trois identités sans dupliquer le CSS.
+   --------------------------------------------------------------------------- */
+.site {
+  background: var(--ground); color: var(--ink);
+  font-family: 'Work Sans', sans-serif; font-size: 15px;
+}
+.site h1, .site h2, .site h3, .site .display { font-family: var(--display); }
+
+.site-bar {
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+  padding: 14px 28px; background: var(--deep); color: #fff;
+}
+.site-logo { font-family: var(--display); font-size: 17px; letter-spacing: var(--logo-tracking, 0); flex: 1; min-width: 0; }
+.site-bar .tel { font-family: 'IBM Plex Mono', monospace; font-size: 13px; opacity: .85; }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 600; font-size: 14px;
+  padding: 9px 18px; border-radius: var(--radius, 4px);
+  background: var(--accent); color: var(--on-accent, #14261C);
+}
+
+.hero { padding: 44px 28px 40px; display: grid; gap: 26px; grid-template-columns: 1.1fr .9fr; align-items: center; }
+.hero h1 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.08; margin: 0 0 14px; letter-spacing: var(--h-tracking, -.02em); text-wrap: balance; }
+.hero p { margin: 0 0 20px; color: var(--muted); max-width: 46ch; }
+.badge {
+  display: inline-block; font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid var(--accent); color: var(--muted);
+  padding: 5px 11px; border-radius: 999px; margin-bottom: 18px;
+}
+.hero-art { border-radius: var(--radius, 4px); overflow: hidden; }
+.hero-art svg { display: block; width: 100%; height: auto; }
+
+.band { padding: 40px 28px; }
+.band + .band { border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+.band > h2 { font-size: clamp(20px, 2.4vw, 27px); margin: 0 0 6px; letter-spacing: var(--h-tracking, -.01em); }
+.band > .sub { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+
+.services { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
+.service { background: var(--surface); padding: 18px 18px 20px; border-radius: var(--radius, 4px); }
+.service h3 { font-size: 16px; margin: 0 0 6px; }
+.service p { margin: 0; font-size: 14px; color: var(--muted); }
+.service .price { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink); display: block; margin-top: 10px; font-variant-numeric: tabular-nums; }
+
+/* --- Comparateur avant/après : la fonctionnalité centrale ------------------ */
+.compare { position: relative; aspect-ratio: 10 / 7; border-radius: var(--radius, 4px); overflow: hidden; background: var(--surface); user-select: none; max-width: 100%; }
+.compare .layer { position: absolute; inset: 0; }
+.compare .layer svg { width: 100%; height: 100%; display: block; }
+.compare .clip { overflow: hidden; }
+.compare .handle { position: absolute; inset-block: 0; width: 2px; background: #fff; box-shadow: 0 0 8px rgba(0,0,0,.55); pointer-events: none; }
+.compare .knob {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+  width: 34px; height: 34px; border-radius: 50%; background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.35);
+  display: grid; place-items: center; font-size: 13px; color: #333;
+}
+.compare input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.compare input[type="range"]:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; opacity: 1; }
+.compare .tag {
+  position: absolute; bottom: 12px; font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  background: rgba(0,0,0,.62); color: #fff; padding: 4px 9px; border-radius: 3px; pointer-events: none;
+}
+.tag.before { left: 12px; } .tag.after { right: 12px; }
+
+.case { display: grid; gap: 26px; grid-template-columns: 1.25fr .75fr; align-items: start; }
+.case h3 { font-size: 19px; margin: 0 0 8px; }
+.case p { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+.specs { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.specs li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); font-size: 14px; }
+.specs dt, .specs .k { color: var(--muted); }
+.specs .v { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; text-align: right; }
+
+.quote { background: var(--surface); padding: 26px 28px; border-radius: var(--radius, 4px); }
+.quote blockquote { margin: 0 0 12px; font-family: var(--display); font-size: clamp(17px, 2vw, 21px); line-height: 1.4; }
+.quote cite { font-style: normal; font-size: 13px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+
+.cta-band { background: var(--deep); color: #fff; padding: 32px 28px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+.cta-band h2 { margin: 0 0 4px; font-size: 22px; color: #fff; }
+.cta-band p { margin: 0; font-size: 14px; opacity: .78; }
+
+.swatches { display: flex; gap: 6px; margin-top: 14px; }
+.swatches i { width: 26px; height: 26px; border-radius: 3px; display: block; }
+
+/* --- Correspondance avec le schéma ---------------------------------------- */
+.mapping { background: var(--shell-panel); border: 1px solid var(--shell-line); border-radius: 10px; padding: 26px 24px; }
+.mapping h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; letter-spacing: -.01em; }
+.mapping > p { color: var(--shell-muted); font-size: 15px; margin: 0 0 20px; max-width: 62ch; }
+.map-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.map-table th, .map-table td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--shell-line); vertical-align: top; }
+.map-table th { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--shell-muted); font-weight: 500; }
+.map-table code { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--shell-accent); }
+.map-table td:last-child { color: var(--shell-muted); }
+.scroll-x { overflow-x: auto; }
+
+@media (max-width: 860px) {
+  .hero, .case { grid-template-columns: 1fr; }
+  .services { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Vitrine Artisans — direction artistique</p>
+  <h1 class="page-title">Trois modèles de sites d’artisans</h1>
+  <p class="lede">
+    Un modèle par famille de métier. Les trois partagent la même structure de blocs
+    et le même code : seules changent la palette, la typographie d’affichage et
+    l’amplitude des espacements. C’est exactement ce que permet la colonne
+    <code>sites.palette</code> du schéma — un thème, trois identités, aucun site en double.
+  </p>
+
+  <nav class="jump" aria-label="Aller à un modèle">
+    <a href="#modele-vegetal">01 — Végétal</a>
+    <a href="#modele-chantier">02 — Chantier</a>
+    <a href="#modele-atelier">03 — Atelier</a>
+    <a href="#correspondance">Correspondance avec le schéma</a>
+  </nav>
+
+  <p class="note">
+    <strong>Les visuels avant/après sont des illustrations</strong>, pas des photographies :
+    elles tiennent la place des vraies photos de chantier, qui seront prises par l’artisan
+    depuis l’app. Les entreprises, les adresses et les témoignages sont fictifs.
+    Faites glisser le curseur sur chaque comparateur — il fonctionne.
+  </p>
+
+  <!-- =====================================================================
+       MODÈLE 01 — VÉGÉTAL
+       ===================================================================== -->
+  <section class="model" id="modele-vegetal">
+    <div class="model-head">
+      <span class="model-num">01</span>
+      <h2 class="model-name">Végétal</h2>
+      <span class="model-for">Paysagistes, jardiniers, entretien d’extérieur</span>
+    </div>
+
+    <div class="frame">
+      <div class="chrome">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url">durand-paysage.ch</span>
+      </div>
+
+      <div class="site" style="
+        --ground:#EFF2EA; --surface:#FFFFFF; --ink:#16281D; --muted:#566B5C;
+        --deep:#1B3A2B; --accent:#A8C63C; --on-accent:#16281D;
+        --display:'Fraunces', Georgia, serif; --radius:10px;">
+
+        <div class="site-bar">
+          <span class="site-logo">Durand Paysage</span>
+          <span class="tel">+41 22 364 18 90</span>
+          <a class="btn" href="#modele-vegetal">Demander un devis</a>
+        </div>
+
+        <div class="hero">
+          <div>
+            <span class="badge">Maître paysagiste — Gland VD</span>
+            <h1>Des jardins qui tiennent vingt ans.</h1>
+            <p>
+              Création, murs de soutènement en pierre sèche et entretien à l’année,
+              sur l’arc lémanique. Nous travaillons avec des essences adaptées au
+              sol et à l’exposition de votre terrain, pas avec un catalogue.
+            </p>
+            <a class="btn" href="#modele-vegetal">Voir nos réalisations</a>
+          </div>
+          <div class="hero-art">
+            <svg viewBox="0 0 640 440" role="img" aria-label="Illustration d’un jardin aménagé en terrasses">
+              <defs>
+                <linearGradient id="v-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#CFE3EC"/><stop offset="1" stop-color="#E9F1EE"/>
+                </linearGradient>
+                <linearGradient id="v-lawn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#7FAE55"/><stop offset="1" stop-color="#5E8F40"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="440" fill="url(#v-sky)"/>
+              <path d="M0 150 q80-46 165-24 t150 10 q90-30 175-8 t150 26 V0 H0Z" fill="#DCE8E4" opacity=".55"/>
+              <path d="M0 186 q90-34 180-12 t170 6 q95-24 290 8 V440 H0Z" fill="#3F6B45"/>
+              <circle cx="96" cy="168" r="46" fill="#2F5E3C"/><circle cx="140" cy="180" r="34" fill="#396B44"/>
+              <circle cx="520" cy="160" r="52" fill="#2F5E3C"/><circle cx="470" cy="180" r="32" fill="#396B44"/>
+              <rect x="0" y="252" width="640" height="34" fill="#C8BCA6"/>
+              <g fill="#B7AA93">
+                <rect x="8" y="256" width="66" height="12" rx="4"/><rect x="82" y="256" width="92" height="12" rx="4"/>
+                <rect x="182" y="256" width="74" height="12" rx="4"/><rect x="264" y="256" width="98" height="12" rx="4"/>
+                <rect x="370" y="256" width="70" height="12" rx="4"/><rect x="448" y="256" width="96" height="12" rx="4"/>
+                <rect x="552" y="256" width="80" height="12" rx="4"/>
+                <rect x="30" y="272" width="88" height="12" rx="4"/><rect x="126" y="272" width="70" height="12" rx="4"/>
+                <rect x="204" y="272" width="96" height="12" rx="4"/><rect x="308" y="272" width="76" height="12" rx="4"/>
+                <rect x="392" y="272" width="92" height="12" rx="4"/><rect x="492" y="272" width="86" height="12" rx="4"/>
+              </g>
+              <rect x="0" y="286" width="640" height="154" fill="url(#v-lawn)"/>
+              <path d="M250 440 q46-84 130-104 l0 104Z" fill="#D9CFBA"/>
+              <circle cx="96" cy="352" r="30" fill="#4C8046"/><circle cx="150" cy="372" r="22" fill="#5D9450"/>
+              <circle cx="560" cy="344" r="34" fill="#4C8046"/><circle cx="508" cy="380" r="20" fill="#5D9450"/>
+              <g fill="#A8C63C"><circle cx="196" cy="330" r="7"/><circle cx="214" cy="344" r="5"/><circle cx="182" cy="348" r="5"/></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="band">
+          <h2>Nos prestations</h2>
+          <p class="sub">Devis détaillé sous huit jours, déplacement gratuit dans un rayon de 30 km.</p>
+          <div class="services">
+            <div class="service">
+              <h3>Création de jardin</h3>
+              <p>Plan de plantation, terrassement, arrosage enterré et gazon de regarnissage.</p>
+              <span class="price">dès CHF 95.—/m²</span>
+            </div>
+            <div class="service">
+              <h3>Murs en pierre sèche</h3>
+              <p>Soutènement de talus en pierre du Jura, montés sans mortier, drainage compris.</p>
+              <span class="price">dès CHF 480.—/m²</span>
+            </div>
+            <div class="service">
+              <h3>Entretien à l’année</h3>
+              <p>Douze passages, taille des haies, scarification et remise en ordre d’automne.</p>
+              <span class="price">CHF 1 680.—/an</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="band">
+          <h2>Talus de Founex</h2>
+          <p class="sub">Chantier livré en mai — faites glisser pour comparer.</p>
+          <div class="case">
+            <div class="compare" data-compare>
+              <div class="layer">
+                <svg viewBox="0 0 640 448" role="img" aria-label="Le talus après travaux : mur en pierre sèche, gazon et massifs">
+                  <defs><linearGradient id="v-a-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDE1EC"/><stop offset="1" stop-color="#E8F0EC"/></linearGradient></defs>
+                  <rect width="640" height="448" fill="url(#v-a-sky)"/>
+                  <path d="M0 132 q120-40 240-14 t400-6 V0 H0Z" fill="#D7E4E0" opacity=".6"/>
+                  <rect y="150" width="640" height="70" fill="#3F6B45"/>
+                  <circle cx="88" cy="150" r="44" fill="#2F5E3C"/><circle cx="548" cy="146" r="48" fill="#2F5E3C"/>
+                  <rect y="212" width="640" height="60" fill="#C8BCA6"/>
+                  <g fill="#B3A68F">
+                    <rect x="6" y="218" width="78" height="14" rx="5"/><rect x="92" y="218" width="104" height="14" rx="5"/>
+                    <rect x="204" y="218" width="86" height="14" rx="5"/><rect x="298" y="218" width="110" height="14" rx="5"/>
+                    <rect x="416" y="218" width="82" height="14" rx="5"/><rect x="506" y="218" width="128" height="14" rx="5"/>
+                    <rect x="26" y="238" width="100" height="14" rx="5"/><rect x="134" y="238" width="84" height="14" rx="5"/>
+                    <rect x="226" y="238" width="112" height="14" rx="5"/><rect x="346" y="238" width="90" height="14" rx="5"/>
+                    <rect x="444" y="238" width="106" height="14" rx="5"/><rect x="558" y="238" width="76" height="14" rx="5"/>
+                    <rect x="10" y="256" width="92" height="12" rx="4"/><rect x="110" y="256" width="118" height="12" rx="4"/>
+                    <rect x="236" y="256" width="88" height="12" rx="4"/><rect x="332" y="256" width="120" height="12" rx="4"/>
+                    <rect x="460" y="256" width="96" height="12" rx="4"/>
+                  </g>
+                  <rect y="272" width="640" height="176" fill="#6BA24D"/>
+                  <path d="M0 448 q180-60 330-96 l60 96Z" fill="#D9CFBA" opacity=".9"/>
+                  <circle cx="118" cy="330" r="32" fill="#4C8046"/><circle cx="170" cy="352" r="22" fill="#5D9450"/>
+                  <circle cx="546" cy="326" r="36" fill="#4C8046"/><circle cx="494" cy="360" r="24" fill="#5D9450"/>
+                  <g fill="#A8C63C"><circle cx="250" cy="316" r="8"/><circle cx="272" cy="332" r="6"/><circle cx="232" cy="336" r="6"/><circle cx="430" cy="322" r="7"/><circle cx="452" cy="338" r="5"/></g>
+                </svg>
+              </div>
+              <div class="layer clip" data-clip>
+                <svg viewBox="0 0 640 448" role="img" aria-label="Le talus avant travaux : terre nue, ronces et gravats">
+                  <defs><linearGradient id="v-b-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFC4BE"/><stop offset="1" stop-color="#D5D8D1"/></linearGradient></defs>
+                  <rect width="640" height="448" fill="url(#v-b-sky)"/>
+                  <path d="M0 138 q120-34 240-10 t400-4 V0 H0Z" fill="#C3C9C0" opacity=".7"/>
+                  <rect y="152" width="640" height="64" fill="#5C6B4C"/>
+                  <circle cx="88" cy="152" r="42" fill="#4A5840"/><circle cx="548" cy="148" r="44" fill="#4A5840"/>
+                  <path d="M0 216 q150 26 320 8 t320 18 V448 H0Z" fill="#7A6647"/>
+                  <path d="M0 262 q140 34 300 10 t340 22 V448 H0Z" fill="#6B5A40"/>
+                  <g fill="#6E7A4E" opacity=".9">
+                    <ellipse cx="120" cy="300" rx="58" ry="26"/><ellipse cx="300" cy="336" rx="72" ry="28"/>
+                    <ellipse cx="500" cy="304" rx="62" ry="24"/><ellipse cx="210" cy="392" rx="66" ry="24"/>
+                    <ellipse cx="440" cy="400" rx="76" ry="26"/>
+                  </g>
+                  <g stroke="#54603A" stroke-width="3" fill="none" opacity=".85">
+                    <path d="M96 302 q14-34 34-44"/><path d="M138 300 q20-30 48-32"/>
+                    <path d="M286 334 q10-38 32-48"/><path d="M330 336 q22-28 52-30"/>
+                    <path d="M486 304 q12-34 32-42"/>
+                  </g>
+                  <g fill="#9A948A"><ellipse cx="160" cy="356" rx="22" ry="11"/><ellipse cx="392" cy="300" rx="18" ry="9"/><ellipse cx="548" cy="374" rx="26" ry="12"/><ellipse cx="252" cy="428" rx="20" ry="9"/></g>
+                  <path d="M352 386 l96-26 4 10 -96 26Z" fill="#8A7355"/>
+                </svg>
+              </div>
+              <div class="handle" data-handle><span class="knob" aria-hidden="true">↔</span></div>
+              <span class="tag before">Avant</span><span class="tag after">Après</span>
+              <input type="range" id="cmp-vegetal" min="0" max="100" value="50" aria-label="Comparer l’avant et l’après du talus de Founex">
+            </div>
+
+            <div>
+              <h3>Reprise d’un talus en friche</h3>
+              <p>
+                Le terrain glissait à chaque orage. Nous avons purgé la pente, monté un mur
+                en pierre sèche du Jura sur lit drainant, puis replanté en vivaces
+                couvre-sol pour fixer la terre durablement.
+              </p>
+              <ul class="specs">
+                <li><span class="k">Commune</span><span class="v">Founex VD</span></li>
+                <li><span class="k">Surface reprise</span><span class="v">180 m²</span></li>
+                <li><span class="k">Mur monté</span><span class="v">24 m linéaires</span></li>
+                <li><span class="k">Durée</span><span class="v">3 semaines</span></li>
+                <li><span class="k">Livré</span><span class="v">mai 2026</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="band">
+          <div class="quote">
+            <blockquote>« Deux hivers ont passé, le mur n’a pas bougé d’un centimètre. »</blockquote>
+            <cite>Famille Berthoud — Founex</cite>
+          </div>
+        </div>
+
+        <div class="cta-band">
+          <div>
+            <h2>Un projet de jardin ?</h2>
+            <p>Réponse sous 48 heures, visite sur place sans engagement.</p>
+          </div>
+          <a class="btn" href="#modele-vegetal">+41 22 364 18 90</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODÈLE 02 — CHANTIER
+       ===================================================================== -->
+  <section class="model" id="modele-chantier">
+    <div class="model-head">
+      <span class="model-num">02</span>
+      <h2 class="model-name">Chantier</h2>
+      <span class="model-for">Maçonnerie, béton armé, rénovation de façades</span>
+    </div>
+
+    <div class="frame">
+      <div class="chrome">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url">rossi-maconnerie.ch</span>
+      </div>
+
+      <div class="site" style="
+        --ground:#E8E6E1; --surface:#FFFFFF; --ink:#1A1C1E; --muted:#65686A;
+        --deep:#212427; --accent:#F2B705; --on-accent:#1A1C1E;
+        --display:'Anton', 'Arial Narrow', sans-serif; --radius:2px;
+        --logo-tracking:.04em; --h-tracking:0;">
+
+        <div class="site-bar">
+          <span class="site-logo" style="text-transform:uppercase">Rossi Maçonnerie</span>
+          <span class="tel">+41 21 634 07 12</span>
+          <a class="btn" href="#modele-chantier">Demander un devis</a>
+        </div>
+
+        <div class="hero">
+          <div>
+            <span class="badge">Maîtrise fédérale — Renens VD</span>
+            <h1 style="text-transform:uppercase; line-height:.98">Du gros œuvre<br>qui tient la charge.</h1>
+            <p>
+              Maçonnerie, béton armé et rénovation de façades depuis 1998.
+              Trois équipes, un conducteur de travaux par chantier, et un planning
+              que nous tenons — c’est le métier.
+            </p>
+            <a class="btn" href="#modele-chantier">Nos références</a>
+          </div>
+          <div class="hero-art">
+            <svg viewBox="0 0 640 440" role="img" aria-label="Illustration d’un immeuble en chantier avec échafaudage et grue">
+              <defs><linearGradient id="c-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CACD"/><stop offset="1" stop-color="#E2E4E4"/></linearGradient></defs>
+              <rect width="640" height="440" fill="url(#c-sky)"/>
+              <rect x="60" y="96" width="360" height="344" fill="#B3B0AA"/>
+              <rect x="60" y="96" width="360" height="16" fill="#8E8B85"/>
+              <g fill="#8A8782">
+                <rect x="92" y="140" width="62" height="72"/><rect x="186" y="140" width="62" height="72"/>
+                <rect x="280" y="140" width="62" height="72"/><rect x="92" y="248" width="62" height="72"/>
+                <rect x="186" y="248" width="62" height="72"/><rect x="280" y="248" width="62" height="72"/>
+                <rect x="92" y="356" width="62" height="72"/><rect x="186" y="356" width="62" height="72"/>
+              </g>
+              <g stroke="#6F7377" stroke-width="6" fill="none">
+                <path d="M52 128 H432 M52 236 H432 M52 344 H432"/>
+                <path d="M76 96 V440 M164 96 V440 M256 96 V440 M348 96 V440 M424 96 V440"/>
+              </g>
+              <g fill="#F2B705"><rect x="52" y="122" width="380" height="7"/><rect x="52" y="230" width="380" height="7"/><rect x="52" y="338" width="380" height="7"/></g>
+              <rect x="498" y="40" width="12" height="400" fill="#5E6265"/>
+              <rect x="360" y="40" width="230" height="11" fill="#5E6265"/>
+              <path d="M504 40 L556 8 L590 40Z" fill="#5E6265"/>
+              <rect x="424" y="51" width="7" height="70" fill="#5E6265"/>
+              <rect x="406" y="121" width="44" height="30" fill="#F2B705"/>
+              <rect y="428" width="640" height="12" fill="#7E8083"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="band">
+          <h2 style="text-transform:uppercase">Ce que nous faisons</h2>
+          <p class="sub">Entreprise générale ou lot séparé, selon votre organisation.</p>
+          <div class="services">
+            <div class="service">
+              <h3>Gros œuvre</h3>
+              <p>Fondations, murs porteurs, dalles et escaliers en béton armé pour villas et petits collectifs.</p>
+              <span class="price">sur devis</span>
+            </div>
+            <div class="service">
+              <h3>Rénovation de façade</h3>
+              <p>Piquage, ragréage, crépi minéral et isolation périphérique conforme aux normes cantonales.</p>
+              <span class="price">dès CHF 210.—/m²</span>
+            </div>
+            <div class="service">
+              <h3>Transformation</h3>
+              <p>Ouverture de murs porteurs, reprise en sous-œuvre, pose de linteaux métalliques.</p>
+              <span class="price">sur devis</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="band">
+          <h2 style="text-transform:uppercase">Façade — Rue de Lausanne, Morges</h2>
+          <p class="sub">Immeuble de 1962, six appartements occupés pendant les travaux.</p>
+          <div class="case">
+            <div class="compare" data-compare>
+              <div class="layer">
+                <svg viewBox="0 0 640 448" role="img" aria-label="La façade après rénovation : crépi neuf et volets remplacés">
+                  <rect width="640" height="448" fill="#D9DBDA"/>
+                  <rect y="24" width="640" height="404" fill="#E4DED2"/>
+                  <rect y="24" width="640" height="14" fill="#CDC5B5"/>
+                  <g>
+                    <rect x="56" y="86" width="104" height="128" fill="#5C6A70"/>
+                    <rect x="56" y="86" width="104" height="128" fill="none" stroke="#FBFAF7" stroke-width="7"/>
+                    <rect x="24" y="86" width="28" height="128" fill="#3E6B54"/><rect x="164" y="86" width="28" height="128" fill="#3E6B54"/>
+                    <rect x="268" y="86" width="104" height="128" fill="#5C6A70"/>
+                    <rect x="268" y="86" width="104" height="128" fill="none" stroke="#FBFAF7" stroke-width="7"/>
+                    <rect x="236" y="86" width="28" height="128" fill="#3E6B54"/><rect x="376" y="86" width="28" height="128" fill="#3E6B54"/>
+                    <rect x="480" y="86" width="104" height="128" fill="#5C6A70"/>
+                    <rect x="480" y="86" width="104" height="128" fill="none" stroke="#FBFAF7" stroke-width="7"/>
+                    <rect x="448" y="86" width="28" height="128" fill="#3E6B54"/><rect x="588" y="86" width="28" height="128" fill="#3E6B54"/>
+                    <rect x="56" y="264" width="104" height="128" fill="#5C6A70"/>
+                    <rect x="56" y="264" width="104" height="128" fill="none" stroke="#FBFAF7" stroke-width="7"/>
+                    <rect x="24" y="264" width="28" height="128" fill="#3E6B54"/><rect x="164" y="264" width="28" height="128" fill="#3E6B54"/>
+                    <rect x="268" y="264" width="104" height="128" fill="#5C6A70"/>
+                    <rect x="268" y="264" width="104" height="128" fill="none" stroke="#FBFAF7" stroke-width="7"/>
+                    <rect x="236" y="264" width="28" height="128" fill="#3E6B54"/><rect x="376" y="264" width="28" height="128" fill="#3E6B54"/>
+                    <rect x="480" y="264" width="104" height="128" fill="#5C6A70"/>
+                    <rect x="480" y="264" width="104" height="128" fill="none" stroke="#FBFAF7" stroke-width="7"/>
+                    <rect x="448" y="264" width="28" height="128" fill="#3E6B54"/><rect x="588" y="264" width="28" height="128" fill="#3E6B54"/>
+                  </g>
+                  <rect y="238" width="640" height="10" fill="#D3CABA"/>
+                  <rect y="416" width="640" height="32" fill="#B9AF9D"/>
+                </svg>
+              </div>
+              <div class="layer clip" data-clip>
+                <svg viewBox="0 0 640 448" role="img" aria-label="La façade avant rénovation : crépi fissuré, taches d’humidité, volets usés">
+                  <rect width="640" height="448" fill="#C9CBCA"/>
+                  <rect y="24" width="640" height="404" fill="#B8B2A4"/>
+                  <rect y="24" width="640" height="14" fill="#9B9484"/>
+                  <g fill="#A49C8B" opacity=".85">
+                    <ellipse cx="120" cy="60" rx="110" ry="34"/><ellipse cx="430" cy="52" rx="140" ry="30"/>
+                    <ellipse cx="600" cy="230" rx="60" ry="120"/><ellipse cx="40" cy="330" rx="52" ry="100"/>
+                  </g>
+                  <g stroke="#8E8676" stroke-width="3" fill="none" opacity=".9">
+                    <path d="M196 40 q14 60 -6 110 t18 118"/>
+                    <path d="M412 46 q-16 52 8 96 t-12 104"/>
+                    <path d="M620 120 q-30 40 -10 82"/>
+                    <path d="M28 200 q26 44 4 92"/>
+                  </g>
+                  <g>
+                    <rect x="56" y="86" width="104" height="128" fill="#4C5359"/>
+                    <rect x="56" y="86" width="104" height="128" fill="none" stroke="#CFC8BA" stroke-width="7"/>
+                    <rect x="24" y="86" width="28" height="128" fill="#7E8471"/><rect x="164" y="86" width="28" height="128" fill="#7E8471"/>
+                    <rect x="268" y="86" width="104" height="128" fill="#4C5359"/>
+                    <rect x="268" y="86" width="104" height="128" fill="none" stroke="#CFC8BA" stroke-width="7"/>
+                    <rect x="236" y="86" width="28" height="128" fill="#767C6A"/><rect x="376" y="86" width="28" height="128" fill="#7E8471"/>
+                    <rect x="480" y="86" width="104" height="128" fill="#4C5359"/>
+                    <rect x="480" y="86" width="104" height="128" fill="none" stroke="#CFC8BA" stroke-width="7"/>
+                    <rect x="448" y="86" width="28" height="128" fill="#7E8471"/><rect x="588" y="86" width="28" height="128" fill="#6E7463"/>
+                    <rect x="56" y="264" width="104" height="128" fill="#4C5359"/>
+                    <rect x="56" y="264" width="104" height="128" fill="none" stroke="#CFC8BA" stroke-width="7"/>
+                    <rect x="24" y="264" width="28" height="128" fill="#767C6A"/><rect x="164" y="264" width="28" height="128" fill="#7E8471"/>
+                    <rect x="268" y="264" width="104" height="128" fill="#4C5359"/>
+                    <rect x="268" y="264" width="104" height="128" fill="none" stroke="#CFC8BA" stroke-width="7"/>
+                    <rect x="236" y="264" width="28" height="128" fill="#7E8471"/><rect x="376" y="264" width="28" height="128" fill="#767C6A"/>
+                    <rect x="480" y="264" width="104" height="128" fill="#4C5359"/>
+                    <rect x="480" y="264" width="104" height="128" fill="none" stroke="#CFC8BA" stroke-width="7"/>
+                    <rect x="448" y="264" width="28" height="128" fill="#7E8471"/><rect x="588" y="264" width="28" height="128" fill="#7E8471"/>
+                  </g>
+                  <rect y="238" width="640" height="10" fill="#A69D8C"/>
+                  <rect y="416" width="640" height="32" fill="#8E8677"/>
+                </svg>
+              </div>
+              <div class="handle" data-handle><span class="knob" aria-hidden="true">↔</span></div>
+              <span class="tag before">Avant</span><span class="tag after">Après</span>
+              <input type="range" id="cmp-chantier" min="0" max="100" value="50" aria-label="Comparer l’avant et l’après de la façade de Morges">
+            </div>
+
+            <div>
+              <h3>Réfection complète de l’enveloppe</h3>
+              <p>
+                Le crépi se décollait par plaques et l’humidité remontait dans les
+                embrasures. Piquage intégral, isolation périphérique de 160 mm,
+                crépi minéral et remplacement des volets, sans reloger les locataires.
+              </p>
+              <ul class="specs">
+                <li><span class="k">Commune</span><span class="v">Morges VD</span></li>
+                <li><span class="k">Surface de façade</span><span class="v">840 m²</span></li>
+                <li><span class="k">Isolation posée</span><span class="v">160 mm</span></li>
+                <li><span class="k">Durée</span><span class="v">14 semaines</span></li>
+                <li><span class="k">Livré</span><span class="v">mars 2026</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="band">
+          <div class="quote">
+            <blockquote>« Planning tenu à la semaine près, et les locataires n’ont jamais été coupés d’eau. »</blockquote>
+            <cite>Régie Perret &amp; Fils — Morges</cite>
+          </div>
+        </div>
+
+        <div class="cta-band">
+          <div>
+            <h2 style="text-transform:uppercase">Un chantier à planifier ?</h2>
+            <p>Visite technique et devis détaillé sous dix jours.</p>
+          </div>
+          <a class="btn" href="#modele-chantier">+41 21 634 07 12</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODÈLE 03 — ATELIER
+       ===================================================================== -->
+  <section class="model" id="modele-atelier">
+    <div class="model-head">
+      <span class="model-num">03</span>
+      <h2 class="model-name">Atelier</h2>
+      <span class="model-for">Peinture, plâtrerie, menuiserie, second œuvre</span>
+    </div>
+
+    <div class="frame">
+      <div class="chrome">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url">atelier-girard.ch</span>
+      </div>
+
+      <div class="site" style="
+        --ground:#FFFFFF; --surface:#F3F4F6; --ink:#16181D; --muted:#5B6270;
+        --deep:#22406B; --accent:#22406B; --on-accent:#FFFFFF;
+        --display:'Syne', system-ui, sans-serif; --radius:6px; --h-tracking:-.03em;">
+
+        <div class="site-bar">
+          <span class="site-logo">Atelier Girard</span>
+          <span class="tel">+41 26 422 51 07</span>
+          <a class="btn" href="#modele-atelier" style="background:#FFFFFF; color:#22406B">Demander un devis</a>
+        </div>
+
+        <div class="hero">
+          <div>
+            <span class="badge">Peintre CFC — Fribourg</span>
+            <h1>La couleur juste, posée proprement.</h1>
+            <p>
+              Peinture intérieure, plâtrerie et papiers peints. Nous préparons les
+              supports avant de peindre — c’est ce qui fait qu’une finition tient
+              dix ans au lieu de deux.
+            </p>
+            <a class="btn" href="#modele-atelier">Voir nos chantiers</a>
+            <div class="swatches" role="img" aria-label="Palette de teintes proposées : bleu de Prusse, vert amande, ocre, terre de Sienne, gris perle">
+              <i style="background:#22406B"></i><i style="background:#7A9E7E"></i>
+              <i style="background:#C9A227"></i><i style="background:#B5654F"></i>
+              <i style="background:#D6D3CD"></i>
+            </div>
+          </div>
+          <div class="hero-art">
+            <svg viewBox="0 0 640 440" role="img" aria-label="Illustration d’un intérieur fraîchement peint">
+              <rect width="640" height="440" fill="#F3F4F6"/>
+              <rect x="0" y="0" width="640" height="360" fill="#22406B"/>
+              <rect x="60" y="52" width="210" height="252" fill="#F7F8FA"/>
+              <rect x="74" y="66" width="182" height="224" fill="#CFE0EE"/>
+              <g stroke="#F7F8FA" stroke-width="10"><path d="M165 66 V290 M74 178 H256"/></g>
+              <rect x="360" y="110" width="200" height="140" rx="4" fill="#F7F8FA"/>
+              <rect x="378" y="128" width="164" height="104" fill="#7A9E7E"/>
+              <rect y="344" width="640" height="20" fill="#F7F8FA"/>
+              <rect y="364" width="640" height="76" fill="#B08A5E"/>
+              <g fill="#9B7850" opacity=".5"><rect y="376" width="640" height="3"/><rect y="398" width="640" height="3"/><rect y="420" width="640" height="3"/></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="band">
+          <h2>Nos prestations</h2>
+          <p class="sub">Chantiers occupés ou logements vides, dans un rayon de 40 km autour de Fribourg.</p>
+          <div class="services">
+            <div class="service">
+              <h3>Peinture intérieure</h3>
+              <p>Rebouchage, ponçage, sous-couche et deux couches de finition lessivable.</p>
+              <span class="price">dès CHF 28.—/m²</span>
+            </div>
+            <div class="service">
+              <h3>Plâtrerie</h3>
+              <p>Cloisons, faux plafonds et reprise de fissures avant mise en peinture.</p>
+              <span class="price">dès CHF 62.—/m²</span>
+            </div>
+            <div class="service">
+              <h3>Conseil en couleurs</h3>
+              <p>Essais de teintes sur place, à la lumière réelle de vos pièces.</p>
+              <span class="price">offert dès CHF 3 000.—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="band">
+          <h2>Appartement 3.5 pièces, Villars-sur-Glâne</h2>
+          <p class="sub">Séjour repris en bleu de Prusse — faites glisser pour comparer.</p>
+          <div class="case">
+            <div class="compare" data-compare>
+              <div class="layer">
+                <svg viewBox="0 0 640 448" role="img" aria-label="Le séjour après travaux : murs bleu de Prusse, boiseries blanches">
+                  <rect width="640" height="448" fill="#F3F4F6"/>
+                  <rect width="640" height="368" fill="#22406B"/>
+                  <rect x="52" y="58" width="216" height="258" fill="#FAFBFC"/>
+                  <rect x="66" y="72" width="188" height="230" fill="#CFE0EE"/>
+                  <g stroke="#FAFBFC" stroke-width="10"><path d="M160 72 V302 M66 187 H254"/></g>
+                  <rect x="372" y="120" width="188" height="132" rx="4" fill="#FAFBFC"/>
+                  <rect x="388" y="136" width="156" height="100" fill="#7A9E7E"/>
+                  <rect y="352" width="640" height="22" fill="#FAFBFC"/>
+                  <rect y="374" width="640" height="74" fill="#B08A5E"/>
+                  <g fill="#9B7850" opacity=".45"><rect y="388" width="640" height="3"/><rect y="410" width="640" height="3"/><rect y="432" width="640" height="3"/></g>
+                </svg>
+              </div>
+              <div class="layer clip" data-clip>
+                <svg viewBox="0 0 640 448" role="img" aria-label="Le séjour avant travaux : murs beiges défraîchis et taches">
+                  <rect width="640" height="448" fill="#E6E3DC"/>
+                  <rect width="640" height="368" fill="#CCC4B2"/>
+                  <g fill="#B8AF9B" opacity=".8">
+                    <ellipse cx="470" cy="70" rx="130" ry="46"/><ellipse cx="90" cy="250" rx="66" ry="120"/>
+                    <ellipse cx="330" cy="330" rx="110" ry="40"/>
+                  </g>
+                  <g stroke="#AFA693" stroke-width="3" fill="none" opacity=".9">
+                    <path d="M318 24 q16 54 -8 104 t14 96"/><path d="M600 150 q-34 44 -12 92"/>
+                  </g>
+                  <rect x="52" y="58" width="216" height="258" fill="#DCD6C8"/>
+                  <rect x="66" y="72" width="188" height="230" fill="#B6BCB8"/>
+                  <g stroke="#DCD6C8" stroke-width="10"><path d="M160 72 V302 M66 187 H254"/></g>
+                  <rect x="372" y="120" width="188" height="132" rx="4" fill="#D4CEC0"/>
+                  <rect x="388" y="136" width="156" height="100" fill="#A9A697"/>
+                  <rect y="352" width="640" height="22" fill="#B3A992"/>
+                  <rect y="374" width="640" height="74" fill="#8E7455"/>
+                  <g fill="#7A6247" opacity=".5"><rect y="388" width="640" height="3"/><rect y="410" width="640" height="3"/><rect y="432" width="640" height="3"/></g>
+                </svg>
+              </div>
+              <div class="handle" data-handle><span class="knob" aria-hidden="true">↔</span></div>
+              <span class="tag before">Avant</span><span class="tag after">Après</span>
+              <input type="range" id="cmp-atelier" min="0" max="100" value="50" aria-label="Comparer l’avant et l’après du séjour de Villars-sur-Glâne">
+            </div>
+
+            <div>
+              <h3>Remise à neuf avant emménagement</h3>
+              <p>
+                Murs jaunis par vingt ans de tabac et fissures de retrait au plafond.
+                Lessivage complet, rebouchage, sous-couche isolante anti-tanin, puis
+                bleu de Prusse mat sur le mur du séjour et blanc satiné ailleurs.
+              </p>
+              <ul class="specs">
+                <li><span class="k">Commune</span><span class="v">Villars-sur-Glâne FR</span></li>
+                <li><span class="k">Surface peinte</span><span class="v">265 m²</span></li>
+                <li><span class="k">Teinte principale</span><span class="v">NCS S 6020-R90B</span></li>
+                <li><span class="k">Durée</span><span class="v">9 jours</span></li>
+                <li><span class="k">Livré</span><span class="v">février 2026</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="band">
+          <div class="quote">
+            <blockquote>« Ils ont protégé les parquets mieux que je ne l’aurais fait moi-même. »</blockquote>
+            <cite>M. Aebischer — Villars-sur-Glâne</cite>
+          </div>
+        </div>
+
+        <div class="cta-band">
+          <div>
+            <h2>Un intérieur à reprendre ?</h2>
+            <p>Essais de teintes gratuits à votre domicile.</p>
+          </div>
+          <a class="btn" href="#modele-atelier" style="background:#FFFFFF; color:#22406B">+41 26 422 51 07</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CORRESPONDANCE AVEC LE SCHÉMA
+       ===================================================================== -->
+  <section class="mapping" id="correspondance">
+    <h2>Ce que ces modèles impliquent pour le back-office</h2>
+    <p>
+      Les trois sites sont composés des mêmes six blocs. Chacun correspond à une
+      valeur de <code>sections.type</code> et à un formulaire d’édition — c’est cette
+      liste qu’il faut construire au jalon 2.
+    </p>
+    <div class="scroll-x">
+      <table class="map-table">
+        <thead>
+          <tr><th scope="col">Bloc</th><th scope="col">sections.type</th><th scope="col">Ce que l’administrateur saisit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bandeau et appel</td><td><code>header</code></td><td>Raison sociale, téléphone, libellé du bouton</td></tr>
+          <tr><td>Accroche</td><td><code>hero</code></td><td>Titre, paragraphe, qualification (CFC, maîtrise fédérale), visuel</td></tr>
+          <tr><td>Prestations</td><td><code>services</code></td><td>Liste de trois à six prestations, avec prix indicatif facultatif</td></tr>
+          <tr><td>Chantier avant/après</td><td><code>projects_gallery</code></td><td>Rien : alimenté par les chantiers publiés et les photos de l’app</td></tr>
+          <tr><td>Témoignage</td><td><code>testimonials</code></td><td>Citation et signature du client</td></tr>
+          <tr><td>Bandeau de contact</td><td><code>contact</code></td><td>Titre, promesse de délai, coordonnées de rappel</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:22px 0 0; font-size:14px; color:var(--shell-muted)">
+      Deux constats en construisant ces maquettes. D’abord, les <strong>fiches techniques
+      de chantier</strong> (surface, durée, commune, teinte) portent une bonne part de la
+      crédibilité : il faut des colonnes dédiées sur <code>projects</code>, pas un champ
+      texte libre. Ensuite, le modèle Chantier suppose une photo de référence par
+      immeuble entier, alors que le modèle Atelier fonctionne pièce par pièce — un
+      chantier doit donc pouvoir porter <strong>plusieurs paires avant/après</strong>,
+      ce que le schéma actuel permet déjà mais que l’app de capture devra gérer.
+    </p>
+  </section>
+</div>
+
+<script>
+// Comparateurs avant/après. Le curseur est un input[type=range] natif : la
+// comparaison reste utilisable au clavier et annoncée par les lecteurs d'écran.
+for (const box of document.querySelectorAll('[data-compare]')) {
+  const range = box.querySelector('input[type="range"]');
+  const clip = box.querySelector('[data-clip]');
+  const handle = box.querySelector('[data-handle]');
+
+  const paint = () => {
+    const value = Number(range.value);
+    clip.style.clipPath = 'inset(0 ' + (100 - value) + '% 0 0)';
+    handle.style.left = value + '%';
+  };
+
+  range.addEventListener('input', paint);
+  paint();
+}
+</script>
+
+</body>
+</html>

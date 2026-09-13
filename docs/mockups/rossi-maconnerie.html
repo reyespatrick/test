@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Modèle de site pour entreprise de maçonnerie — maquette de démonstration.">
+<title>Rossi Maçonnerie — page complète</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* ---------------------------------------------------------------------------
+   Modèle « Chantier » — page complète, quinze blocs.
+   Identité assumée en un seul monde visuel : le site d'un artisan est une
+   marque, il ne bascule pas selon le thème du visiteur. Toutes les couleurs
+   sont donc posées explicitement.
+   --------------------------------------------------------------------------- */
+:root {
+  --ground:  #E8E6E1;
+  --surface: #FFFFFF;
+  --ink:     #1A1C1E;
+  --muted:   #65686A;
+  --deep:    #212427;
+  --deep-2:  #2C3033;
+  --accent:  #F2B705;
+  --line:    #D2CFC9;
+  --line-dk: #3A3E42;
+}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: 'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; }
+
+h1, h2, h3, .display {
+  font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  font-weight: 400; text-transform: uppercase; letter-spacing: .01em;
+  line-height: 1.02; margin: 0; text-wrap: balance;
+}
+.mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+.shell { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+.band { padding-block: 64px; }
+.band-tight { padding-block: 44px; }
+.dark { background: var(--deep); color: #F0EFEC; }
+.dark h2, .dark h3 { color: #FFFFFF; }
+.dark .lede, .dark p { color: #B9BCBE; }
+
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+  margin: 0 0 12px;
+}
+.dark .eyebrow { color: var(--accent); }
+h2 { font-size: clamp(26px, 3.6vw, 40px); margin-bottom: 10px; }
+.lede { color: var(--muted); max-width: 62ch; margin: 0 0 32px; font-size: 17px; }
+
+.btn {
+  display: inline-block; text-decoration: none; cursor: pointer;
+  font-family: 'Work Sans', sans-serif; font-weight: 600; font-size: 15px;
+  padding: 12px 22px; border: 0; border-radius: 2px;
+  background: var(--accent); color: var(--ink);
+}
+.btn:hover { background: #FFC61A; }
+.btn-ghost { background: transparent; color: #FFFFFF; box-shadow: inset 0 0 0 1px #6A6F73; }
+.btn-ghost:hover { background: #33383C; }
+a:focus-visible, button:focus-visible, summary:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+
+/* --- Bandeau de démonstration (hors design du site) ----------------------- */
+.demo-note {
+  background: #2B2F33; color: #E4E6E8; font-size: 13px; line-height: 1.5;
+  padding: 10px 20px; text-align: center; border-bottom: 2px solid var(--accent);
+}
+.demo-note strong { color: var(--accent); font-weight: 600; }
+
+/* --- 01 En-tête ----------------------------------------------------------- */
+.site-head { background: var(--deep); color: #fff; position: sticky; top: 0; z-index: 20; }
+.head-row { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding-block: 14px; }
+.logo { font-family: 'Anton', sans-serif; font-size: 20px; text-transform: uppercase; letter-spacing: .04em; color: #fff; text-decoration: none; }
+.logo span { color: var(--accent); }
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; flex: 1; }
+.site-nav a { color: #C9CCCE; text-decoration: none; font-size: 14px; font-weight: 500; }
+.site-nav a:hover { color: var(--accent); }
+.head-tel { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #fff; text-decoration: none; }
+
+/* --- 02 Accroche ---------------------------------------------------------- */
+.hero { background: var(--deep); color: #fff; padding-block: 56px 64px; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(38px, 6vw, 68px); color: #fff; margin-bottom: 20px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p { font-size: 18px; color: #B9BCBE; max-width: 46ch; margin: 0 0 26px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-art svg { display: block; width: 100%; height: auto; }
+
+/* --- 03 Chiffres clés ----------------------------------------------------- */
+.stats { background: var(--accent); color: var(--ink); }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-block: 26px; }
+.stat .n { font-family: 'Anton', sans-serif; font-size: clamp(28px, 3.4vw, 40px); line-height: 1; font-variant-numeric: tabular-nums; }
+.stat .l { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-top: 6px; }
+
+/* --- 04 Prestations ------------------------------------------------------- */
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); border: 1px solid var(--line); }
+.service { background: var(--surface); padding: 26px 24px 28px; }
+.service .num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: .1em; }
+.service h3 { font-size: 21px; margin: 8px 0 10px; }
+.service p { margin: 0 0 14px; font-size: 15px; color: var(--muted); }
+.service .price { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); padding-top: 12px; display: block; }
+
+/* --- 05 Avant / après ----------------------------------------------------- */
+.case { display: grid; grid-template-columns: 1.3fr .7fr; gap: 32px; align-items: start; }
+.compare { position: relative; aspect-ratio: 10/7; overflow: hidden; background: var(--surface); user-select: none; border: 1px solid var(--line); }
+.compare .layer { position: absolute; inset: 0; }
+.compare .layer svg { width: 100%; height: 100%; display: block; }
+.compare .clip { overflow: hidden; }
+.compare .handle { position: absolute; inset-block: 0; width: 2px; background: #fff; box-shadow: 0 0 8px rgba(0,0,0,.6); pointer-events: none; }
+.compare .knob { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.4); display: grid; place-items: center; font-size: 14px; color: #333; }
+.compare input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.compare input[type=range]:focus-visible { opacity: 1; }
+.compare .tag { position: absolute; bottom: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: rgba(0,0,0,.65); color: #fff; padding: 4px 9px; pointer-events: none; }
+.tag.before { left: 12px; } .tag.after { right: 12px; }
+.specs { list-style: none; margin: 18px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.specs li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.specs .k { color: var(--muted); }
+.specs .v { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; text-align: right; }
+
+/* --- 06 Qualifications ---------------------------------------------------- */
+.creds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.cred { background: var(--deep-2); border-left: 3px solid var(--accent); padding: 20px 18px; }
+.cred .t { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 17px; color: #fff; }
+.cred .d { font-size: 13px; color: #B9BCBE; margin-top: 6px; }
+
+/* --- 07 Zone d'intervention ----------------------------------------------- */
+.zone { display: grid; grid-template-columns: .85fr 1.15fr; gap: 36px; align-items: center; }
+.zone svg { width: 100%; height: auto; background: var(--surface); border: 1px solid var(--line); }
+.communes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+.communes li { font-family: 'IBM Plex Mono', monospace; font-size: 12px; background: var(--surface); border: 1px solid var(--line); padding: 5px 11px; }
+.caption { font-size: 13px; color: var(--muted); margin-top: 10px; font-style: italic; }
+
+/* --- 08 Équipe ------------------------------------------------------------ */
+.team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.member { background: var(--surface); border: 1px solid var(--line); padding: 20px; text-align: center; }
+.avatar { width: 66px; height: 66px; margin: 0 auto 12px; border-radius: 50%; background: var(--deep); color: var(--accent); display: grid; place-items: center; font-family: 'Anton', sans-serif; font-size: 22px; }
+.member .n { font-weight: 600; font-size: 15px; }
+.member .r { font-size: 13px; color: var(--muted); }
+.member .q { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink); margin-top: 8px; }
+
+/* --- 09 Subventions ------------------------------------------------------- */
+.subsidy { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); padding: 32px; }
+.subsidy ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+.subsidy li { margin-bottom: 8px; }
+
+/* --- 10 Avis -------------------------------------------------------------- */
+.reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.review { background: var(--surface); border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.stars { color: var(--accent); font-size: 15px; letter-spacing: 2px; }
+.review blockquote { margin: 0; font-size: 15px; flex: 1; }
+.review cite { font-style: normal; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+
+/* --- 11 FAQ --------------------------------------------------------------- */
+.faq { max-width: 76ch; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 16px 0; font-weight: 600; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font-family: 'IBM Plex Mono', monospace; color: var(--accent); font-size: 20px; line-height: 1; }
+.faq details[open] summary::after { content: '–'; }
+.faq p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+
+/* --- 12 Emplois ----------------------------------------------------------- */
+.jobs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line-dk); border: 1px solid var(--line-dk); }
+.job { background: var(--deep-2); padding: 24px; }
+.job h3 { font-size: 19px; color: #fff; }
+.job .meta { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--accent); margin: 6px 0 10px; }
+.job p { font-size: 14px; color: #B9BCBE; margin: 0; }
+
+/* --- 13 Partenaires ------------------------------------------------------- */
+.partners { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.partners li { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 10px 16px; background: var(--surface); }
+
+/* --- 14 Devis ------------------------------------------------------------- */
+.quote-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 36px; align-items: start; }
+form.quote { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+form.quote .full { grid-column: 1 / -1; }
+label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+input, select, textarea {
+  width: 100%; font: inherit; font-size: 15px; padding: 10px 12px;
+  border: 1px solid #B9B6B0; border-radius: 2px; background: #fff; color: var(--ink);
+}
+textarea { min-height: 96px; resize: vertical; }
+.hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+.form-status { grid-column: 1/-1; font-size: 14px; padding: 12px 14px; background: #FFF6D9; border-left: 3px solid var(--accent); }
+
+/* --- 15 Pied de page ------------------------------------------------------ */
+.foot { background: #17191B; color: #9DA1A4; font-size: 14px; }
+.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; padding-block: 48px 28px; }
+.foot h3 { font-size: 15px; color: #fff; margin-bottom: 12px; font-family: 'Work Sans', sans-serif; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.foot a { color: #9DA1A4; text-decoration: none; }
+.foot a:hover { color: var(--accent); }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.legal { border-top: 1px solid #2A2D30; padding-block: 18px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; font-size: 12.5px; }
+
+/* --- Annexe : correspondance avec le schéma ------------------------------- */
+.annex { background: #F7F6F4; border-top: 3px solid var(--deep); }
+.annex h2 { font-size: 22px; }
+.annex table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.annex th, .annex td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.annex th { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.annex code { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8A6A00; }
+.annex td:last-child { color: var(--muted); }
+.scroll-x { overflow-x: auto; }
+.new-badge { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .08em; background: var(--accent); color: var(--ink); padding: 2px 6px; margin-left: 6px; }
+
+@media (max-width: 900px) {
+  .hero-grid, .case, .zone, .subsidy, .quote-grid { grid-template-columns: 1fr; }
+  .services, .creds, .team, .reviews, .jobs, .foot-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  form.quote { grid-template-columns: 1fr; }
+  .site-nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* --- Visuels ------------------------------------------------------------- */
+.service { padding: 0; display: flex; flex-direction: column; }
+.service-img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.service-body { padding: 22px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+.service-body .price { margin-top: auto; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+.gallery figure { margin: 0; background: var(--deep-2); border: 1px solid var(--line-dk); }
+.gallery svg { display: block; width: 100%; height: auto; }
+.gallery figcaption { padding: 12px 14px 14px; }
+.gallery .c-name { display: block; font-weight: 600; font-size: 14px; color: #fff; }
+.gallery .c-meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #9DA1A4; }
+
+.band-image { display: block; width: 100%; height: auto; }
+.image-note { font-size: 12px; color: var(--muted); font-style: italic; margin: 10px 0 0; }
+.dark .image-note { color: #8E9295; }
+@media (max-width: 900px) { .gallery { grid-template-columns: 1fr; } }
+</style>
+
+<p class="demo-note">
+  <strong>Maquette de démonstration.</strong> Rossi Maçonnerie est une entreprise fictive :
+  coordonnées, chantiers, avis et collaborateurs sont inventés, et tous les visuels
+  sont des illustrations dessinées, pas des photographies.
+</p>
+
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <!-- Grain fin : casse l'aplat et donne de la matière aux surfaces. -->
+    <filter id="fx-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+    </filter>
+    <!-- Grain grossier : crépi, terre, béton brut. -->
+    <filter id="fx-rough" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="5" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+    </filter>
+    <filter id="fx-soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="fx-shadow"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-opacity=".35"/></filter>
+
+    <linearGradient id="sky-dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3C4550"/><stop offset=".55" stop-color="#6E7580"/><stop offset="1" stop-color="#C2B5A2"/>
+    </linearGradient>
+    <linearGradient id="sky-clear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9FBACE"/><stop offset="1" stop-color="#DCE5E9"/>
+    </linearGradient>
+    <linearGradient id="sky-dull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9A9E9E"/><stop offset="1" stop-color="#C4C5C1"/>
+    </linearGradient>
+    <linearGradient id="render-new" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EDE7DA"/><stop offset="1" stop-color="#DDD4C2"/>
+    </linearGradient>
+    <linearGradient id="render-old" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BCB5A6"/><stop offset="1" stop-color="#A69E8D"/>
+    </linearGradient>
+    <linearGradient id="damp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6E6553" stop-opacity=".55"/><stop offset="1" stop-color="#6E6553" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7E8D96"/><stop offset=".5" stop-color="#49555D"/><stop offset="1" stop-color="#66737C"/>
+    </linearGradient>
+    <linearGradient id="concrete" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B8B6B1"/><stop offset="1" stop-color="#96948F"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- 01 — header ---------------------------------------------------------- -->
+<header class="site-head">
+  <div class="shell head-row">
+    <a class="logo" href="#top">Rossi <span>Maçonnerie</span></a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="#prestations">Prestations</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#qualifications">Qualifications</a>
+      <a href="#zone">Zone d’intervention</a>
+      <a href="#equipe">Équipe</a>
+      <a href="#emplois">Emplois</a>
+      <a href="#devis">Devis</a>
+    </nav>
+    <a class="head-tel" href="tel:+41216340712">+41 21 634 07 12</a>
+    <a class="btn" href="#devis">Demander un devis</a>
+  </div>
+</header>
+
+<!-- 02 — hero ------------------------------------------------------------ -->
+<section class="hero" id="top">
+  <div class="shell hero-grid">
+    <div>
+      <p class="eyebrow">Maîtrise fédérale — Renens VD — depuis 1998</p>
+      <h1>Du gros œuvre<br><em>qui tient la charge.</em></h1>
+      <p>
+        Maçonnerie, béton armé et rénovation de façades sur l’arc lémanique.
+        Trois équipes, un conducteur de travaux par chantier, et un planning que
+        nous tenons — c’est le métier.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#devis">Demander un devis</a>
+        <a class="btn btn-ghost" href="#realisations">Voir nos réalisations</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 640 440" role="img" aria-label="Illustration : immeuble en cours de rénovation de façade, échafaudé, au petit matin. La moitié gauche porte déjà le crépi neuf, la droite l'ancien crépi gris.">
+        <rect width="640" height="440" fill="url(#sky-dawn)"/>
+        <circle cx="132" cy="118" r="54" fill="#E8D2A8" opacity=".25" filter="url(#fx-soft)"/>
+
+        <!-- Silhouettes urbaines d'arrière-plan -->
+        <g fill="#343A41" opacity=".85">
+          <rect x="0" y="228" width="86" height="212"/><rect x="86" y="252" width="52" height="188"/>
+          <rect x="556" y="214" width="84" height="226"/><rect x="512" y="258" width="46" height="182"/>
+        </g>
+        <g fill="#F2B705" opacity=".28">
+          <rect x="18" y="248" width="12" height="16"/><rect x="46" y="286" width="12" height="16"/>
+          <rect x="580" y="240" width="12" height="16"/><rect x="600" y="292" width="12" height="16"/>
+        </g>
+
+        <!-- Grue -->
+        <g stroke="#8C9296" stroke-width="5" fill="none" opacity=".9">
+          <path d="M470 46 H628"/><path d="M470 46 L500 12 L534 46"/>
+        </g>
+        <rect x="494" y="46" width="11" height="200" fill="#8C9296" opacity=".9"/>
+        <g stroke="#8C9296" stroke-width="3"><path d="M560 46 V88"/></g>
+        <rect x="546" y="88" width="30" height="20" fill="#F2B705" opacity=".9"/>
+
+        <!-- Immeuble : moitié droite en ancien crépi, moitié gauche refaite -->
+        <rect x="96" y="150" width="392" height="290" fill="#A9A294"/>
+        <rect x="96" y="150" width="392" height="290" filter="url(#fx-rough)" opacity=".2"/>
+        <rect x="96" y="150" width="196" height="290" fill="url(#render-new)"/>
+        <rect x="96" y="150" width="196" height="290" filter="url(#fx-grain)" opacity=".12"/>
+        <rect x="96" y="150" width="392" height="16" fill="#7E7A70"/>
+        <!-- limite de reprise, nette -->
+        <rect x="290" y="166" width="4" height="274" fill="#8E877A"/>
+        <rect x="294" y="166" width="194" height="274" filter="url(#fx-rough)" opacity=".34" style="mix-blend-mode:multiply"/>
+        <g fill="#8A8172" opacity=".9">
+          <path d="M300 292 l40 -10 14 26 -10 32 -38 4 -12 -26Z"/>
+          <path d="M432 200 l34 6 4 26 -30 12 -14 -20Z"/>
+        </g>
+        <g stroke="#7C7466" stroke-width="2.5" fill="none" opacity=".95">
+          <path d="M356 168 q10 44 -6 78 t12 86 q-6 36 4 68"/>
+          <path d="M446 250 q-12 38 4 72 t-8 60"/>
+          <path d="M310 380 q34 8 58 -6"/>
+        </g>
+
+        <!-- Fenêtres -->
+        <g>
+          <rect x="130" y="198" width="58" height="72" fill="url(#glass)"/><rect x="130" y="198" width="58" height="72" fill="none" stroke="#FBFAF7" stroke-width="5"/>
+          <rect x="212" y="198" width="58" height="72" fill="url(#glass)"/><rect x="212" y="198" width="58" height="72" fill="none" stroke="#FBFAF7" stroke-width="5"/>
+          <rect x="130" y="318" width="58" height="72" fill="url(#glass)"/><rect x="130" y="318" width="58" height="72" fill="none" stroke="#FBFAF7" stroke-width="5"/>
+          <rect x="212" y="318" width="58" height="72" fill="url(#glass)"/><rect x="212" y="318" width="58" height="72" fill="none" stroke="#FBFAF7" stroke-width="5"/>
+          <rect x="318" y="198" width="58" height="72" fill="#4A5258"/><rect x="318" y="198" width="58" height="72" fill="none" stroke="#B9B1A2" stroke-width="5"/>
+          <rect x="400" y="198" width="58" height="72" fill="#4A5258"/><rect x="400" y="198" width="58" height="72" fill="none" stroke="#B9B1A2" stroke-width="5"/>
+          <rect x="318" y="318" width="58" height="72" fill="#4A5258"/><rect x="318" y="318" width="58" height="72" fill="none" stroke="#B9B1A2" stroke-width="5"/>
+          <rect x="400" y="318" width="58" height="72" fill="#4A5258"/><rect x="400" y="318" width="58" height="72" fill="none" stroke="#B9B1A2" stroke-width="5"/>
+        </g>
+        <!-- traces d'humidité sur la partie non traitée -->
+        <path d="M470 176 h14 v264 h-14Z" fill="url(#damp)"/>
+        <path d="M384 170 h10 v120 h-10Z" fill="url(#damp)" opacity=".7"/>
+
+        <!-- Filet de protection sur la travée de droite -->
+        <rect x="292" y="150" width="196" height="290" fill="#9BA79B" opacity=".22"/>
+
+        <!-- Échafaudage -->
+        <g stroke="#AEB4B8" stroke-width="4" fill="none" opacity=".95">
+          <path d="M88 186 H496 M88 282 H496 M88 378 H496"/>
+          <path d="M112 150 V440 M196 150 V440 M284 150 V440 M372 150 V440 M460 150 V440"/>
+          <path d="M112 186 L196 150 M284 282 L372 246"/>
+        </g>
+        <g fill="#F2B705">
+          <rect x="86" y="180" width="412" height="8"/><rect x="86" y="276" width="412" height="8"/><rect x="86" y="372" width="412" height="8"/>
+        </g>
+        <g fill="#6E747A" opacity=".65">
+          <rect x="86" y="188" width="412" height="5"/><rect x="86" y="284" width="412" height="5"/><rect x="86" y="380" width="412" height="5"/>
+        </g>
+
+        <!-- Ouvriers : silhouettes anonymes -->
+        <g fill="#23272B">
+          <circle cx="238" cy="258" r="8"/><path d="M230 268 h16 v22 h-16Z"/><path d="M230 290 l-3 22 h6 l4-16 4 16 h6 l-3-22Z"/>
+          <circle cx="338" cy="354" r="8"/><path d="M330 364 h16 v22 h-16Z"/><path d="M330 386 l-3 20 h6 l4-14 4 14 h6 l-3-20Z"/>
+          <path d="M346 366 l26-12 3 6 -26 12Z"/>
+        </g>
+        <g fill="#F2B705"><path d="M229 254 a9 9 0 0 1 18 0 Z"/><rect x="226" y="253" width="24" height="3" rx="1.5"/><path d="M329 350 a9 9 0 0 1 18 0 Z"/><rect x="326" y="349" width="24" height="3" rx="1.5"/></g>
+
+        <!-- Sol de chantier -->
+        <rect y="418" width="640" height="22" fill="#5B6067"/>
+        <rect y="418" width="640" height="22" filter="url(#fx-grain)" opacity=".2"/>
+        <g>
+          <rect x="510" y="382" width="76" height="12" fill="#8A6F4E"/>
+          <rect x="514" y="356" width="68" height="26" fill="#C6BCA8"/><rect x="514" y="356" width="68" height="26" filter="url(#fx-rough)" opacity=".25"/>
+          <rect x="596" y="370" width="34" height="24" fill="#4A4F55"/>
+        </g>
+        <!-- Barrière de chantier -->
+        <g>
+          <rect x="0" y="392" width="180" height="26" fill="#F2B705"/>
+          <g fill="#23272B">
+            <path d="M6 392 l26 0 -26 26Z"/><path d="M46 392 l26 0 -26 26Z"/><path d="M86 392 l26 0 -26 26Z"/><path d="M126 392 l26 0 -26 26Z"/><path d="M166 392 l14 0 -14 14Z"/>
+          </g>
+          <rect x="0" y="418" width="180" height="4" fill="#9A9080"/>
+        </g>
+        <rect width="640" height="440" filter="url(#fx-grain)" opacity=".07" style="mix-blend-mode:multiply"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 03 — chiffres clés --------------------------------------------------- -->
+<section class="stats">
+  <div class="shell stats-grid">
+    <div class="stat"><div class="n">27</div><div class="l">ans d’activité</div></div>
+    <div class="stat"><div class="n">34</div><div class="l">collaborateurs</div></div>
+    <div class="stat"><div class="n">410</div><div class="l">chantiers livrés</div></div>
+    <div class="stat"><div class="n">40 km</div><div class="l">rayon d’intervention</div></div>
+  </div>
+</section>
+
+<!-- 04 — prestations ----------------------------------------------------- -->
+<section class="band" id="prestations">
+  <div class="shell">
+    <p class="eyebrow">Prestations</p>
+    <h2>Ce que nous faisons</h2>
+    <p class="lede">Entreprise générale ou lot séparé, selon votre organisation.</p>
+    <div class="services">
+      <article class="service">
+        <svg class="service-img" viewBox="0 0 400 210" role="img" aria-label="Illustration : dalle en béton armé en cours de coulage, armatures en attente, coffrage bois et étais.">
+          <rect width="400" height="210" fill="#B4B7B6"/>
+          <rect width="400" height="96" fill="#9EA5A8"/>
+          <path d="M0 96 H400 V148 L0 168Z" fill="url(#concrete)"/>
+          <path d="M0 96 H400 V148 L0 168Z" filter="url(#fx-rough)" opacity=".28" style="mix-blend-mode:multiply"/>
+          <g stroke="#6E5B48" stroke-width="7" fill="none"><path d="M0 168 H400"/></g>
+          <g fill="#8A6F4E"><rect x="0" y="168" width="400" height="14"/></g>
+          <g stroke="#7E6A55" stroke-width="4"><path d="M40 182 V210 M150 182 V210 M262 182 V210 M356 182 V210"/></g>
+          <g stroke="#5C6165" stroke-width="3" opacity=".95">
+            <path d="M30 96 V60 M70 94 V58 M110 92 V56 M150 90 V54 M190 88 V52 M230 86 V50 M270 84 V48 M310 82 V46 M350 80 V44"/>
+            <path d="M24 72 H356 M26 58 H354"/>
+          </g>
+          <g fill="#F2B705"><rect x="286" y="110" width="9" height="72"/><rect x="330" y="104" width="9" height="78"/></g>
+          <g fill="#3A3F44"><rect x="280" y="104" width="21" height="7"/><rect x="324" y="98" width="21" height="7"/></g>
+          <g fill="#2A2E32">
+            <circle cx="96" cy="126" r="7"/><path d="M89 135 h14 v19 h-14Z"/><path d="M89 154 l-3 18 h5 l4-12 4 12 h5 l-3-18Z"/>
+          </g>
+          <g fill="#F2B705"><path d="M88 122 a8 8 0 0 1 16 0 Z"/><rect x="85" y="121" width="22" height="3" rx="1.5"/></g>
+          <g><rect x="188" y="140" width="42" height="26" fill="#C2452F"/><circle cx="194" cy="172" r="8" fill="#3A3F44"/><path d="M228 142 l24 -14 3 5 -24 14Z" fill="#6E747A"/></g>
+          <rect width="400" height="210" filter="url(#fx-grain)" opacity=".07" style="mix-blend-mode:multiply"/>
+        </svg>
+        <div class="service-body">
+          <span class="num">01</span>
+        <h3>Gros œuvre</h3>
+        <p>Fondations, murs porteurs, dalles et escaliers en béton armé pour villas et petits collectifs.</p>
+        <span class="price">sur devis</span>
+        </div>
+      </article>
+      <article class="service">
+        <svg class="service-img" viewBox="0 0 400 210" role="img" aria-label="Illustration : applicateur sur un échafaudage, appliquant le crépi minéral sur une façade à moitié reprise.">
+          <rect width="400" height="210" fill="url(#sky-clear)"/>
+          <rect x="0" y="0" width="400" height="210" fill="#A9A294"/>
+          <rect x="0" y="0" width="400" height="210" filter="url(#fx-rough)" opacity=".26" style="mix-blend-mode:multiply"/>
+          <rect x="0" y="0" width="196" height="210" fill="url(#render-new)"/>
+          <rect x="0" y="0" width="196" height="210" filter="url(#fx-grain)" opacity=".1" style="mix-blend-mode:multiply"/>
+          <path d="M196 0 q14 52 -4 106 t8 104" stroke="#9B937F" stroke-width="5" fill="none"/>
+          <rect x="286" y="34" width="72" height="74" fill="#4A5258"/>
+          <rect x="286" y="34" width="72" height="74" fill="none" stroke="#B9B1A2" stroke-width="5"/>
+          <g stroke="#AEB4B8" stroke-width="5" fill="none">
+            <path d="M0 132 H400"/><path d="M60 0 V210 M240 0 V210 M370 0 V210"/>
+          </g>
+          <rect y="126" width="400" height="8" fill="#F2B705"/>
+          <rect y="134" width="400" height="5" fill="#6E747A" opacity=".6"/>
+          <g fill="#23272B">
+            <circle cx="150" cy="82" r="9"/><path d="M141 93 h18 v26 h-18Z"/><path d="M141 119 l-4 13 h6 l5-9 5 9 h6 l-4-13Z"/>
+            <path d="M159 92 l30 -20 5 7 -30 20Z"/>
+          </g>
+          <rect x="184" y="62" width="22" height="12" fill="#C9CDD0" transform="rotate(-22 195 68)"/>
+          <g fill="#F2B705"><path d="M140 78 a10 10 0 0 1 20 0 Z"/><rect x="137" y="77" width="26" height="3" rx="1.5"/></g>
+          <g><rect x="262" y="140" width="30" height="26" fill="#2E5E8A"/><rect x="300" y="146" width="26" height="20" fill="#C9CDD0"/></g>
+          <rect width="400" height="210" filter="url(#fx-grain)" opacity=".07" style="mix-blend-mode:multiply"/>
+        </svg>
+        <div class="service-body">
+          <span class="num">02</span>
+        <h3>Rénovation de façade</h3>
+        <p>Piquage, ragréage, crépi minéral et isolation périphérique conforme aux normes cantonales.</p>
+        <span class="price">dès CHF 210.—/m²</span>
+        </div>
+      </article>
+      <article class="service">
+        <svg class="service-img" viewBox="0 0 400 210" role="img" aria-label="Illustration : ouverture traversante dans un mur porteur, linteau métallique posé et étais jaunes de soutien.">
+          <rect width="400" height="210" fill="#DCD6CA"/>
+          <rect width="400" height="210" filter="url(#fx-rough)" opacity=".2" style="mix-blend-mode:multiply"/>
+          <rect x="112" y="56" width="168" height="154" fill="#6B6155"/>
+          <rect x="112" y="56" width="168" height="120" fill="#BDB6A8"/>
+          <rect x="112" y="176" width="168" height="34" fill="#9A7F5C"/>
+          <rect x="176" y="82" width="62" height="62" fill="url(#glass)"/>
+          <rect x="176" y="82" width="62" height="62" fill="none" stroke="#E8E3D8" stroke-width="5"/>
+          <path d="M176 176 l62 -32 v32Z" fill="#C9B694" opacity=".5"/>
+          <rect x="96" y="36" width="200" height="22" fill="#43494F"/>
+          <rect x="96" y="36" width="200" height="6" fill="#6E757C"/>
+          <rect x="96" y="52" width="200" height="6" fill="#2F343A"/>
+          <g fill="#3A3F44"><rect x="88" y="30" width="26" height="34"/><rect x="278" y="30" width="26" height="34"/></g>
+          <g fill="#F2B705">
+            <rect x="120" y="58" width="12" height="152"/><rect x="260" y="58" width="12" height="152"/>
+          </g>
+          <g fill="#2F343A">
+            <rect x="112" y="58" width="28" height="9"/><rect x="252" y="58" width="28" height="9"/>
+            <rect x="112" y="200" width="28" height="10"/><rect x="252" y="200" width="28" height="10"/>
+          </g>
+          <g fill="#BEB29C">
+            <path d="M300 188 l32 -10 20 14 -6 18 -46 0Z"/><path d="M34 196 l36 -8 14 22 -54 0Z"/>
+            <circle cx="336" cy="206" r="7"/><circle cx="82" cy="204" r="6"/><circle cx="308" cy="204" r="5"/>
+          </g>
+          <g stroke="#B2A995" stroke-width="2" fill="none" opacity=".85">
+            <path d="M56 36 q12 42 -6 74 t8 62"/><path d="M348 44 q-14 46 6 84"/>
+          </g>
+          <rect width="400" height="210" filter="url(#fx-grain)" opacity=".07" style="mix-blend-mode:multiply"/>
+        </svg>
+        <div class="service-body">
+          <span class="num">03</span>
+        <h3>Transformation</h3>
+        <p>Ouverture de murs porteurs, reprise en sous-œuvre, pose de linteaux métalliques.</p>
+        <span class="price">sur devis</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 05 — réalisation avant / après --------------------------------------- -->
+<section class="band dark" id="realisations">
+  <div class="shell">
+    <p class="eyebrow">Réalisations</p>
+    <h2>Façade — Rue de Lausanne, Morges</h2>
+    <p class="lede">Immeuble de 1962, six appartements occupés pendant les travaux. Faites glisser pour comparer.</p>
+    <div class="case">
+      <div class="compare" data-compare>
+        <div class="layer">
+          <svg viewBox="0 0 640 448" role="img" aria-label="La façade après rénovation : crépi minéral neuf, encadrements blancs, volets vert foncé alignés, balcons et socle remis à neuf.">
+            <rect width="640" height="448" fill="url(#sky-clear)"/>
+            <rect y="40" width="640" height="368" fill="url(#render-new)"/>
+            <rect y="40" width="640" height="368" filter="url(#fx-grain)" opacity=".10" style="mix-blend-mode:multiply"/>
+            <rect y="34" width="640" height="22" fill="#C8BFAC"/>
+            <rect y="56" width="640" height="5" fill="#B3A996"/>
+            <rect x="32" y="96" width="24" height="108" fill="#3E6B54"/>
+            <rect x="156" y="96" width="24" height="108" fill="#3E6B54"/>
+            <rect x="58" y="96" width="96" height="108" fill="url(#glass)"/>
+            <rect x="58" y="96" width="96" height="108" fill="none" stroke="#FBFAF7" stroke-width="6"/>
+            <rect x="58" y="150" width="96" height="4" fill="#FBFAF7"/>
+            <rect x="32" y="252" width="24" height="108" fill="#3E6B54"/>
+            <rect x="156" y="252" width="24" height="108" fill="#3E6B54"/>
+            <rect x="58" y="252" width="96" height="108" fill="url(#glass)"/>
+            <rect x="58" y="252" width="96" height="108" fill="none" stroke="#FBFAF7" stroke-width="6"/>
+            <rect x="58" y="306" width="96" height="4" fill="#FBFAF7"/>
+            <rect x="246" y="96" width="24" height="108" fill="#3E6B54"/>
+            <rect x="370" y="96" width="24" height="108" fill="#3E6B54"/>
+            <rect x="272" y="96" width="96" height="108" fill="url(#glass)"/>
+            <rect x="272" y="96" width="96" height="108" fill="none" stroke="#FBFAF7" stroke-width="6"/>
+            <rect x="272" y="150" width="96" height="4" fill="#FBFAF7"/>
+            <rect x="246" y="252" width="24" height="108" fill="#3E6B54"/>
+            <rect x="370" y="252" width="24" height="108" fill="#3E6B54"/>
+            <rect x="272" y="252" width="96" height="108" fill="url(#glass)"/>
+            <rect x="272" y="252" width="96" height="108" fill="none" stroke="#FBFAF7" stroke-width="6"/>
+            <rect x="272" y="306" width="96" height="4" fill="#FBFAF7"/>
+            <rect x="460" y="96" width="24" height="108" fill="#3E6B54"/>
+            <rect x="584" y="96" width="24" height="108" fill="#3E6B54"/>
+            <rect x="486" y="96" width="96" height="108" fill="url(#glass)"/>
+            <rect x="486" y="96" width="96" height="108" fill="none" stroke="#FBFAF7" stroke-width="6"/>
+            <rect x="486" y="150" width="96" height="4" fill="#FBFAF7"/>
+            <rect x="460" y="252" width="24" height="108" fill="#3E6B54"/>
+            <rect x="584" y="252" width="24" height="108" fill="#3E6B54"/>
+            <rect x="486" y="252" width="96" height="108" fill="url(#glass)"/>
+            <rect x="486" y="252" width="96" height="108" fill="none" stroke="#FBFAF7" stroke-width="6"/>
+            <rect x="486" y="306" width="96" height="4" fill="#FBFAF7"/>
+            <rect x="44" y="360" width="124" height="11" fill="#D6CDBA"/>
+            <rect x="44" y="330" width="124" height="4" fill="#3A3F44"/>
+            <rect x="48" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="61" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="74" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="87" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="100" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="113" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="126" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="139" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="152" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="258" y="360" width="124" height="11" fill="#D6CDBA"/>
+            <rect x="258" y="330" width="124" height="4" fill="#3A3F44"/>
+            <rect x="262" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="275" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="288" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="301" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="314" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="327" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="340" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="353" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="366" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="472" y="360" width="124" height="11" fill="#D6CDBA"/>
+            <rect x="472" y="330" width="124" height="4" fill="#3A3F44"/>
+            <rect x="476" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="489" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="502" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="515" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="528" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="541" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="554" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="567" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="580" y="330" width="3" height="30" fill="#3A3F44"/>
+            <rect x="276" y="372" width="88" height="76" fill="#2F4A3C"/>
+            <rect x="292" y="386" width="56" height="34" fill="url(#glass)"/>
+            <rect x="352" y="404" width="6" height="14" rx="3" fill="#C8CDD0"/>
+            <rect x="616" y="56" width="10" height="392" fill="#B8BEC2"/>
+            <rect x="612" y="56" width="18" height="8" fill="#A7AEB3"/>
+            <rect y="408" width="640" height="40" fill="#B9AF9D"/>
+            <rect y="408" width="640" height="40" filter="url(#fx-rough)" opacity=".16" style="mix-blend-mode:multiply"/>
+            <rect y="404" width="640" height="5" fill="#9E947F"/>
+            <g fill="#4C7A4E">
+              <rect x="40" y="424" width="34" height="24" fill="#8A7A63"/><circle cx="49" cy="420" r="9"/><circle cx="64" cy="422" r="8"/>
+              <rect x="560" y="424" width="34" height="24" fill="#8A7A63"/><circle cx="569" cy="420" r="9"/><circle cx="584" cy="422" r="8"/>
+            </g>
+            <rect width="640" height="448" filter="url(#fx-grain)" opacity=".05" style="mix-blend-mode:multiply"/>
+          </svg>
+        </div>
+        <div class="layer clip" data-clip>
+          <svg viewBox="0 0 640 448" role="img" aria-label="La façade avant rénovation : crépi gris fissuré, plaques décollées, coulures d'humidité, volets délavés dont un descellé, garde-corps rouillés.">
+            <rect width="640" height="448" fill="url(#sky-dull)"/>
+            <rect y="40" width="640" height="368" fill="url(#render-old)"/>
+            <rect y="40" width="640" height="368" filter="url(#fx-rough)" opacity=".30" style="mix-blend-mode:multiply"/>
+            <rect y="34" width="640" height="22" fill="#918A7B"/>
+            <g fill="#7C7567"><rect x="96" y="34" width="30" height="10"/><rect x="360" y="34" width="22" height="12"/><rect x="520" y="40" width="26" height="10"/></g>
+            <rect y="56" width="640" height="5" fill="#837C6D"/>
+            <g fill="url(#damp)">
+              <path d="M112 56 h30 v180 h-30Z"/><path d="M330 56 h22 v240 h-22Z"/><path d="M596 56 h34 v392 h-34Z"/><path d="M16 200 h26 v248 h-26Z"/>
+            </g>
+            <g fill="#8E8676" opacity=".95">
+              <path d="M170 300 l52-12 18 34 -14 40 -48 6 -16-34Z"/>
+              <path d="M404 120 l44 8 6 32 -38 14 -18-26Z"/>
+              <path d="M540 330 l40 6 4 40 -36 10 -12-30Z"/>
+            </g>
+            <g fill="#9C6F52" opacity=".55">
+              <rect x="186" y="302" width="20" height="9"/><rect x="210" y="316" width="20" height="9"/><rect x="186" y="330" width="20" height="9"/>
+              <rect x="414" y="132" width="18" height="8"/><rect x="420" y="146" width="18" height="8"/>
+            </g>
+            <g stroke="#7A7264" stroke-width="2.5" fill="none" opacity=".95">
+              <path d="M232 62 q12 54 -8 96 t14 104 q-8 44 6 82"/>
+              <path d="M452 66 q-14 48 6 88 t-10 96"/>
+              <path d="M60 140 q22 40 2 84 t10 92"/>
+              <path d="M360 296 q34 22 42 62"/>
+              <path d="M132 396 q40 10 70 -8"/>
+            </g>
+            <rect x="32" y="96" width="24" height="108" fill="#7E8471"/>
+            <rect x="156" y="96" width="24" height="108" fill="#7E8471"/>
+            <rect x="58" y="96" width="96" height="108" fill="#48505A"/>
+            <rect x="58" y="96" width="96" height="108" fill="none" stroke="#C6BDAE" stroke-width="6"/>
+            <rect x="58" y="150" width="96" height="4" fill="#C6BDAE"/>
+            <rect x="32" y="252" width="24" height="108" fill="#7E8471"/>
+            <rect x="156" y="252" width="24" height="108" fill="#7E8471"/>
+            <rect x="58" y="252" width="96" height="108" fill="#48505A"/>
+            <rect x="58" y="252" width="96" height="108" fill="none" stroke="#C6BDAE" stroke-width="6"/>
+            <rect x="58" y="306" width="96" height="4" fill="#C6BDAE"/>
+            <rect x="246" y="96" width="24" height="108" fill="#7E8471"/>
+            <rect x="370" y="96" width="24" height="108" fill="#7E8471"/>
+            <rect x="272" y="96" width="96" height="108" fill="#48505A"/>
+            <rect x="272" y="96" width="96" height="108" fill="none" stroke="#C6BDAE" stroke-width="6"/>
+            <rect x="272" y="150" width="96" height="4" fill="#C6BDAE"/>
+            <rect x="246" y="252" width="24" height="108" fill="#6E7463"/>
+            <rect x="370" y="252" width="24" height="108" fill="#6E7463"/>
+            <rect x="272" y="252" width="96" height="108" fill="#48505A"/>
+            <rect x="272" y="252" width="96" height="108" fill="none" stroke="#C6BDAE" stroke-width="6"/>
+            <rect x="272" y="306" width="96" height="4" fill="#C6BDAE"/>
+            <rect x="460" y="96" width="24" height="108" fill="#7E8471" transform="rotate(-5 460 96)"/>
+            <rect x="584" y="96" width="24" height="108" fill="#7E8471"/>
+            <rect x="486" y="96" width="96" height="108" fill="#48505A"/>
+            <rect x="486" y="96" width="96" height="108" fill="none" stroke="#C6BDAE" stroke-width="6"/>
+            <rect x="486" y="150" width="96" height="4" fill="#C6BDAE"/>
+            <rect x="460" y="252" width="24" height="108" fill="#7E8471"/>
+            <rect x="584" y="252" width="24" height="108" fill="#7E8471"/>
+            <rect x="486" y="252" width="96" height="108" fill="#48505A"/>
+            <rect x="486" y="252" width="96" height="108" fill="none" stroke="#C6BDAE" stroke-width="6"/>
+            <rect x="486" y="306" width="96" height="4" fill="#C6BDAE"/>
+            <rect x="44" y="360" width="124" height="11" fill="#A89E8A"/>
+            <rect x="44" y="330" width="124" height="4" fill="#6E5A47"/>
+            <rect x="48" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="61" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="74" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="87" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="100" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="113" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="126" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="139" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="152" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="258" y="360" width="124" height="11" fill="#A89E8A"/>
+            <rect x="258" y="330" width="124" height="4" fill="#6E5A47"/>
+            <rect x="262" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="275" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="288" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="301" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="314" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="327" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="340" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="353" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="366" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="472" y="360" width="124" height="11" fill="#A89E8A"/>
+            <rect x="472" y="330" width="124" height="4" fill="#6E5A47"/>
+            <rect x="476" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="489" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="502" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="515" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="528" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="541" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="554" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="567" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="580" y="330" width="3" height="30" fill="#6E5A47"/>
+            <rect x="276" y="372" width="88" height="76" fill="#6E5A44"/>
+            <rect x="292" y="386" width="56" height="34" fill="#4A505A"/>
+            <rect x="352" y="404" width="6" height="14" rx="3" fill="#8A8070"/>
+            <rect x="616" y="56" width="10" height="392" fill="#7A6A55"/>
+            <rect x="612" y="56" width="18" height="8" fill="#6B5C49"/>
+            <rect y="408" width="640" height="40" fill="#8E8677"/>
+            <rect y="408" width="640" height="40" filter="url(#fx-rough)" opacity=".3" style="mix-blend-mode:multiply"/>
+            <path d="M0 448 h640 v-30 q-160 -16 -320 4 t-320 -2Z" fill="#6E6757" opacity=".65"/>
+            <rect y="404" width="640" height="5" fill="#79715F"/>
+            <g fill="#6B7A4E" opacity=".9">
+              <ellipse cx="70" cy="446" rx="40" ry="12"/><ellipse cx="300" cy="448" rx="52" ry="10"/><ellipse cx="556" cy="446" rx="44" ry="12"/>
+            </g>
+            <rect width="640" height="448" filter="url(#fx-grain)" opacity=".09" style="mix-blend-mode:multiply"/>
+          </svg>
+        </div>
+        <div class="handle" data-handle><span class="knob" aria-hidden="true">↔</span></div>
+        <span class="tag before">Avant</span><span class="tag after">Après</span>
+        <input type="range" id="cmp-facade" min="0" max="100" value="50" aria-label="Comparer l’avant et l’après de la façade de Morges">
+      </div>
+      <div>
+        <h3 style="font-size:21px;color:#fff">Réfection complète de l’enveloppe</h3>
+        <p style="color:#B9BCBE;font-size:15px;margin:10px 0 0">
+          Le crépi se décollait par plaques et l’humidité remontait dans les embrasures.
+          Piquage intégral, isolation périphérique de 160 mm, crépi minéral et
+          remplacement des volets, sans reloger les locataires.
+        </p>
+        <ul class="specs" style="border-top-color:var(--accent)">
+          <li style="border-bottom-color:#3A3E42"><span class="k" style="color:#9DA1A4">Commune</span><span class="v" style="color:#fff">Morges VD</span></li>
+          <li style="border-bottom-color:#3A3E42"><span class="k" style="color:#9DA1A4">Surface de façade</span><span class="v" style="color:#fff">840 m²</span></li>
+          <li style="border-bottom-color:#3A3E42"><span class="k" style="color:#9DA1A4">Isolation posée</span><span class="v" style="color:#fff">160 mm</span></li>
+          <li style="border-bottom-color:#3A3E42"><span class="k" style="color:#9DA1A4">Durée</span><span class="v" style="color:#fff">14 semaines</span></li>
+          <li style="border-bottom-color:#3A3E42"><span class="k" style="color:#9DA1A4">Livré</span><span class="v" style="color:#fff">mars 2026</span></li>
+        </ul>
+      </div>
+    </div>
+      <div class="gallery">
+        <figure>
+          <svg viewBox="0 0 320 200" role="img" aria-label="Illustration : villa neuve en gros œuvre, murs en béton montés, charpente posée et échafaudage sur le pignon.">
+            <rect width="320" height="200" fill="url(#sky-clear)"/>
+            <rect y="154" width="320" height="46" fill="#8E9A76"/>
+            <rect y="154" width="320" height="46" filter="url(#fx-grain)" opacity=".12" style="mix-blend-mode:multiply"/>
+            <path d="M44 78 L150 30 L256 78Z" fill="#8A6F4E"/>
+            <path d="M44 78 L150 30 L256 78Z" fill="none" stroke="#6E5941" stroke-width="4"/>
+            <g stroke="#6E5941" stroke-width="3"><path d="M150 30 V78 M96 54 V78 M204 54 V78"/></g>
+            <rect x="56" y="78" width="188" height="76" fill="url(#concrete)"/>
+            <rect x="56" y="78" width="188" height="76" filter="url(#fx-rough)" opacity=".28" style="mix-blend-mode:multiply"/>
+            <g fill="#3E464C">
+              <rect x="76" y="96" width="38" height="40"/><rect x="132" y="96" width="52" height="40"/><rect x="202" y="96" width="26" height="58"/>
+            </g>
+            <g stroke="#AEB4B8" stroke-width="3" fill="none"><path d="M48 100 H258 M48 134 H258 M66 60 V154 M150 44 V154 M240 60 V154"/></g>
+            <g fill="#F2B705"><rect x="46" y="96" width="214" height="5"/><rect x="46" y="130" width="214" height="5"/></g>
+            <rect x="280" y="20" width="7" height="134" fill="#8C9296"/><rect x="214" y="20" width="100" height="6" fill="#8C9296"/>
+            <rect x="248" y="26" width="5" height="30" fill="#8C9296"/><rect x="238" y="56" width="26" height="16" fill="#F2B705"/>
+            <g fill="#B4A891"><path d="M266 170 l26 -6 14 10 -4 14 -40 0Z"/></g>
+            <rect width="320" height="200" filter="url(#fx-grain)" opacity=".07" style="mix-blend-mode:multiply"/>
+          </svg>
+          <figcaption>
+            <span class="c-name">Villa individuelle, Écublens</span>
+            <span class="c-meta">Gros œuvre · 214 m² · livré nov. 2025</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 320 200" role="img" aria-label="Illustration : séjour ouvert sur la cuisine après dépose d’un mur porteur, linteau métallique apparent.">
+            <rect width="320" height="200" fill="#E4DED0"/>
+            <rect width="320" height="200" filter="url(#fx-rough)" opacity=".16" style="mix-blend-mode:multiply"/>
+            <rect x="88" y="48" width="148" height="128" fill="#C9C2B2"/>
+            <rect x="88" y="48" width="148" height="98" fill="#B6B0A2"/>
+            <rect x="128" y="72" width="70" height="54" fill="url(#glass)"/>
+            <rect x="128" y="72" width="70" height="54" fill="none" stroke="#F2EFE7" stroke-width="5"/>
+            <rect x="88" y="146" width="148" height="30" fill="#9A7F5C"/>
+            <path d="M128 146 l70 -26 v26Z" fill="#D8C6A4" opacity=".45"/>
+            <rect x="76" y="30" width="172" height="20" fill="#43494F"/>
+            <rect x="76" y="30" width="172" height="5" fill="#6E757C"/>
+            <rect x="76" y="45" width="172" height="5" fill="#2F343A"/>
+            <g fill="#D8D2C4"><rect x="60" y="30" width="28" height="146"/><rect x="236" y="30" width="28" height="146"/></g>
+            <rect y="176" width="320" height="24" fill="#B08A5E"/>
+            <g fill="#9B7850" opacity=".45"><rect y="184" width="320" height="2"/><rect y="193" width="320" height="2"/></g>
+            <rect width="320" height="200" filter="url(#fx-grain)" opacity=".07" style="mix-blend-mode:multiply"/>
+          </svg>
+          <figcaption>
+            <span class="c-name">Ouverture de mur porteur, Lutry</span>
+            <span class="c-meta">Transformation · linteau 3,2 m · livré janv. 2026</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 320 200" role="img" aria-label="Illustration : terrasse en béton lavé surplombant le lac, garde-corps métallique.">
+            <rect width="320" height="200" fill="url(#sky-clear)"/>
+            <path d="M0 92 q80 -22 160 -8 t160 -6 V120 H0Z" fill="#8FA7B4" opacity=".7"/>
+            <rect y="112" width="320" height="26" fill="#A8C4D4"/>
+            <rect y="138" width="320" height="62" fill="url(#concrete)"/>
+            <rect y="138" width="320" height="62" filter="url(#fx-rough)" opacity=".3" style="mix-blend-mode:multiply"/>
+            <g stroke="#3A3F44" stroke-width="4" fill="none"><path d="M0 138 H320"/></g>
+            <g fill="#3A3F44"><rect x="20" y="96" width="4" height="42"/><rect x="96" y="96" width="4" height="42"/><rect x="172" y="96" width="4" height="42"/><rect x="248" y="96" width="4" height="42"/><rect x="0" y="94" width="320" height="4"/></g>
+            <g fill="#4C7A4E"><circle cx="286" cy="160" r="14"/><rect x="272" y="168" width="28" height="22" fill="#8A7A63"/></g>
+            <rect width="320" height="200" filter="url(#fx-grain)" opacity=".07" style="mix-blend-mode:multiply"/>
+          </svg>
+          <figcaption>
+            <span class="c-name">Terrasse en béton lavé, Nyon</span>
+            <span class="c-meta">Maçonnerie extérieure · 62 m² · livré sept. 2025</span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="image-note">Illustrations de démonstration — dans la plateforme, ces vignettes sont les photos publiées depuis l’app de chantier.</p>
+  </div>
+</section>
+
+<!-- 06 — qualifications -------------------------------------------------- -->
+<section class="band dark" id="qualifications" style="background:#191B1D">
+  <div class="shell">
+    <p class="eyebrow">Qualifications</p>
+    <h2>Ce qui nous engage</h2>
+    <p class="lede">Les titres et affiliations que nous pouvons justifier sur demande.</p>
+    <div class="creds">
+      <div class="cred"><div class="t">Maîtrise fédérale</div><div class="d">Diplôme de maître maçon du chef d’entreprise, obtenu en 1996.</div></div>
+      <div class="cred"><div class="t">Membre SSE</div><div class="d">Société Suisse des Entrepreneurs, section vaudoise.</div></div>
+      <div class="cred"><div class="t">Sécurité SUVA</div><div class="d">Chargé de sécurité formé, protocole appliqué sur chaque chantier.</div></div>
+      <div class="cred"><div class="t">Formateur CFC</div><div class="d">Entreprise formatrice agréée, quatre apprentis maçons en cours.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 — zone d'intervention --------------------------------------------- -->
+<section class="band" id="zone">
+  <div class="shell">
+    <p class="eyebrow">Zone d’intervention</p>
+    <h2>Où nous nous déplaçons</h2>
+    <p class="lede">Environ 40 km autour de Renens. Au-delà, nous intervenons pour les chantiers de plus de six semaines.</p>
+    <div class="zone">
+      <div>
+        <svg viewBox="0 0 440 300" role="img" aria-label="Schéma du rayon d’intervention d’environ 40 km autour de Renens, le long de la rive nord du Léman.">
+          <rect width="440" height="300" fill="#E6E8E0"/>
+          <circle cx="215" cy="178" r="104" fill="#F2B705" opacity=".13"/>
+          <circle cx="215" cy="178" r="104" fill="none" stroke="#F2B705" stroke-width="2" stroke-dasharray="7 6"/>
+          <path d="M20 268 C90 292 180 250 250 232 C300 219 360 196 424 158 L436 178
+                   C392 212 340 246 282 268 C212 294 100 330 20 268 Z" fill="#A8C4D4"/>
+          <path d="M20 268 C90 292 180 250 250 232 C300 219 360 196 424 158"
+                fill="none" stroke="#7195AC" stroke-width="2.5"/>
+          <text x="150" y="286" fill="#5A7E95" font-family="'IBM Plex Mono', monospace" font-size="10" letter-spacing="2">LAC LÉMAN</text>
+          <g font-family="'IBM Plex Mono', monospace" font-size="10" fill="#4E5255">
+            <circle cx="215" cy="178" r="8" fill="#212427"/><circle cx="215" cy="178" r="3.5" fill="#F2B705"/>
+            <text x="229" y="175" fill="#212427" font-size="11" font-weight="500">Renens</text>
+            <text x="229" y="188">siège</text>
+            <circle cx="246" cy="198" r="4" fill="#3A3F44"/><text x="256" y="212">Lausanne</text>
+            <circle cx="168" cy="216" r="4" fill="#3A3F44"/><text x="132" y="232">Morges</text>
+            <circle cx="86" cy="246" r="4" fill="#3A3F44"/><text x="56" y="262">Nyon</text>
+            <circle cx="322" cy="196" r="4" fill="#3A3F44"/><text x="332" y="192">Vevey</text>
+            <circle cx="172" cy="112" r="4" fill="#3A3F44"/><text x="120" y="104">Cossonay</text>
+            <circle cx="240" cy="100" r="4" fill="#3A3F44"/><text x="250" y="96">Échallens</text>
+          </g>
+          <text x="20" y="292" fill="#8A8D8F" font-family="'IBM Plex Mono', monospace" font-size="9">SCHÉMA INDICATIF — NON CONTRACTUEL</text>
+        </svg>
+        <p class="caption">Schéma simplifié de l’arc lémanique, à titre indicatif.</p>
+      </div>
+      <div>
+        <h3 style="font-size:19px">Communes desservies en priorité</h3>
+        <ul class="communes">
+          <li>Renens</li><li>Lausanne</li><li>Prilly</li><li>Ecublens</li><li>Bussigny</li>
+          <li>Crissier</li><li>Morges</li><li>Saint-Prex</li><li>Aubonne</li><li>Rolle</li>
+          <li>Nyon</li><li>Gland</li><li>Cossonay</li><li>Échallens</li><li>Lutry</li>
+          <li>Cully</li><li>Vevey</li><li>La Tour-de-Peilz</li>
+        </ul>
+        <p class="lede" style="margin-top:20px;margin-bottom:0">
+          Votre commune n’est pas dans la liste ? Appelez-nous, nous vous dirons
+          franchement si le déplacement se justifie pour votre chantier.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 — équipe ---------------------------------------------------------- -->
+<section class="band" id="equipe" style="background:#F2F1EE">
+  <div class="shell">
+    <p class="eyebrow">Notre équipe</p>
+    <h2>Les gens qui viennent chez vous</h2>
+    <p class="lede">Un conducteur de travaux nommément responsable de votre chantier, du premier métré à la réception.</p>
+    <svg class="band-image" viewBox="0 0 1200 220" role="img" aria-label="Illustration : l’équipe en silhouette devant un immeuble échafaudé, au lever du jour." style="margin-bottom:32px">
+      <rect width="1200" height="220" fill="url(#sky-dawn)"/>
+      <circle cx="980" cy="150" r="62" fill="#E8D2A8" opacity=".3" filter="url(#fx-soft)"/>
+      <g fill="#2E343B" opacity=".9">
+        <rect x="60" y="40" width="230" height="150"/><rect x="300" y="72" width="150" height="118"/>
+        <rect x="820" y="56" width="200" height="134"/><rect x="1040" y="88" width="140" height="102"/>
+      </g>
+      <g stroke="#525A61" stroke-width="4" fill="none" opacity=".8">
+        <path d="M56 88 H294 M56 136 H294 M92 40 V190 M170 40 V190 M252 40 V190"/>
+      </g>
+      <g fill="#F2B705" opacity=".55"><rect x="54" y="84" width="242" height="5"/><rect x="54" y="132" width="242" height="5"/></g>
+      <rect y="190" width="1200" height="30" fill="#1E2227"/>
+      <g fill="#14181C">
+        <g transform="translate(430,0)"><circle cx="0" cy="122" r="13"/><path d="M-13 138 h26 v40 h-26Z"/><path d="M-13 178 l-5 12 h9 l7-8 7 8 h9 l-5-12Z"/></g>
+        <g transform="translate(492,6)"><circle cx="0" cy="122" r="13"/><path d="M-13 138 h26 v40 h-26Z"/><path d="M-13 178 l-5 12 h9 l7-8 7 8 h9 l-5-12Z"/></g>
+        <g transform="translate(556,-4)"><circle cx="0" cy="122" r="13"/><path d="M-13 138 h26 v40 h-26Z"/><path d="M-13 178 l-5 12 h9 l7-8 7 8 h9 l-5-12Z"/><path d="M13 144 l34 -16 4 8 -34 16Z"/></g>
+        <g transform="translate(624,2)"><circle cx="0" cy="122" r="13"/><path d="M-13 138 h26 v40 h-26Z"/><path d="M-13 178 l-5 12 h9 l7-8 7 8 h9 l-5-12Z"/></g>
+        <g transform="translate(690,-2)"><circle cx="0" cy="122" r="13"/><path d="M-13 138 h26 v40 h-26Z"/><path d="M-13 178 l-5 12 h9 l7-8 7 8 h9 l-5-12Z"/></g>
+      </g>
+      <g fill="#F2B705"><path d="M416 118 a14 14 0 0 1 28 0 Z"/><rect x="413" y="117" width="34" height="3" rx="1.5"/><path d="M478 124 a14 14 0 0 1 28 0 Z"/><rect x="475" y="123" width="34" height="3" rx="1.5"/><path d="M542 114 a14 14 0 0 1 28 0 Z"/><rect x="539" y="113" width="34" height="3" rx="1.5"/><path d="M610 120 a14 14 0 0 1 28 0 Z"/><rect x="607" y="119" width="34" height="3" rx="1.5"/><path d="M676 116 a14 14 0 0 1 28 0 Z"/><rect x="673" y="115" width="34" height="3" rx="1.5"/></g>
+      <rect width="1200" height="220" filter="url(#fx-grain)" opacity=".08" style="mix-blend-mode:multiply"/>
+    </svg>
+    <div class="team">
+      <div class="member">
+        <div class="avatar" aria-hidden="true">MR</div>
+        <div class="n">Marco Rossi</div><div class="r">Directeur</div>
+        <div class="q">Maîtrise fédérale</div>
+      </div>
+      <div class="member">
+        <div class="avatar" aria-hidden="true">SB</div>
+        <div class="n">Sophie Beuchat</div><div class="r">Conductrice de travaux</div>
+        <div class="q">Ing. HES génie civil</div>
+      </div>
+      <div class="member">
+        <div class="avatar" aria-hidden="true">AF</div>
+        <div class="n">Ahmed Fazliu</div><div class="r">Chef d’équipe façades</div>
+        <div class="q">CFC maçon</div>
+      </div>
+      <div class="member">
+        <div class="avatar" aria-hidden="true">LP</div>
+        <div class="n">Laure Perrin</div><div class="r">Administration et devis</div>
+        <div class="q">Brevet fédéral</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 — subventions ----------------------------------------------------- -->
+<section class="band" id="subventions">
+  <div class="shell">
+    <div class="subsidy">
+      <div>
+        <p class="eyebrow">Financement</p>
+        <h2 style="font-size:30px">Subventions énergétiques</h2>
+        <p class="lede" style="margin-bottom:0">
+          Une isolation périphérique peut ouvrir droit à des aides cantonales.
+          Nous montons le dossier avec vous et chiffrons le net à payer, aides déduites.
+        </p>
+      </div>
+      <ul>
+        <li>Vérification de l’éligibilité de votre bâtiment avant le devis.</li>
+        <li>Constitution du dossier et dépôt auprès du canton.</li>
+        <li>Coordination avec votre architecte ou votre régie.</li>
+        <li>Devis présenté en montant brut et en net après subvention.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10 — avis ------------------------------------------------------------ -->
+<section class="band" id="avis" style="background:#F2F1EE">
+  <div class="shell">
+    <p class="eyebrow">Avis clients</p>
+    <h2>Ce qu’ils en disent</h2>
+    <p class="lede">Régies, architectes et propriétaires privés.</p>
+    <div class="reviews">
+      <figure class="review">
+        <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+        <blockquote>« Planning tenu à la semaine près, et les locataires n’ont jamais été coupés d’eau. »</blockquote>
+        <cite>Régie Perret &amp; Fils — Morges</cite>
+      </figure>
+      <figure class="review">
+        <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+        <blockquote>« Un métré honnête. Le décompte final était à 1,8 % du devis, sur un chantier de transformation. »</blockquote>
+        <cite>C. Progin — Lutry</cite>
+      </figure>
+      <figure class="review">
+        <div class="stars" aria-label="4 étoiles sur 5">★★★★☆</div>
+        <blockquote>« Travail soigné et chantier propre. Deux semaines de retard au démarrage, annoncées à l’avance. »</blockquote>
+        <cite>Atelier d’architecture Vionnet — Lausanne</cite>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 11 — FAQ ------------------------------------------------------------- -->
+<section class="band" id="faq">
+  <div class="shell">
+    <p class="eyebrow">Questions fréquentes</p>
+    <h2>Avant de nous appeler</h2>
+    <div class="faq">
+      <details open>
+        <summary>Sous combien de temps recevrai-je un devis ?</summary>
+        <p>Visite technique sous cinq jours ouvrables, devis détaillé dans les dix jours qui suivent. Pour une transformation avec reprise en sous-œuvre, comptez trois semaines : un ingénieur civil doit passer.</p>
+      </details>
+      <details>
+        <summary>Travaillez-vous dans des immeubles occupés ?</summary>
+        <p>Oui, c’est la majorité de nos rénovations de façade. Nous établissons un planning d’accès par cage d’escalier et informons les locataires par écrit une semaine avant chaque phase bruyante.</p>
+      </details>
+      <details>
+        <summary>Qui est responsable si un dégât survient ?</summary>
+        <p>Notre responsabilité civile d’entreprise couvre les dommages causés durant les travaux. L’attestation vous est remise avec le devis, avant toute signature.</p>
+      </details>
+      <details>
+        <summary>Reprenez-vous un chantier commencé par une autre entreprise ?</summary>
+        <p>Oui, après expertise de l’existant. Nous établissons un constat écrit de ce qui est repris et de ce qui reste sous la garantie de l’entreprise précédente — c’est dans votre intérêt autant que dans le nôtre.</p>
+      </details>
+      <details>
+        <summary>Quels sont vos délais de démarrage ?</summary>
+        <p>Entre six et douze semaines selon la saison. Les travaux de façade se planifient d’avril à octobre ; le gros œuvre intérieur se fait toute l’année.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 12 — emplois --------------------------------------------------------- -->
+<section class="band dark" id="emplois">
+  <div class="shell">
+    <p class="eyebrow">Emplois et formation</p>
+    <h2>Nous recrutons</h2>
+    <p class="lede">Entreprise formatrice agréée. Nous engageons toute l’année, y compris des apprentis.</p>
+    <div class="jobs">
+      <article class="job">
+        <h3>Maçon CFC</h3>
+        <p class="meta">CDI · 100 % · Renens · dès que possible</p>
+        <p>Gros œuvre et rénovation. Permis de conduire souhaité. Salaire selon la convention nationale du secteur principal de la construction.</p>
+      </article>
+      <article class="job">
+        <h3>Apprenti maçon CFC</h3>
+        <p class="meta">Apprentissage 3 ans · rentrée août 2027</p>
+        <p>Deux places ouvertes. Formation encadrée par un chef d’équipe désigné, école professionnelle un jour par semaine.</p>
+      </article>
+      <article class="job">
+        <h3>Chef d’équipe façades</h3>
+        <p class="meta">CDI · 100 % · arc lémanique</p>
+        <p>Cinq ans d’expérience en isolation périphérique. Conduite d’une équipe de quatre personnes.</p>
+      </article>
+      <article class="job">
+        <h3>Candidature spontanée</h3>
+        <p class="meta">Toute l’année</p>
+        <p>Envoyez votre dossier même si aucun poste ne correspond : nous constituons une réserve pour les pics de charge du printemps.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 13 — partenaires ----------------------------------------------------- -->
+<section class="band-tight" id="partenaires">
+  <div class="shell">
+    <p class="eyebrow">Ils travaillent avec nous</p>
+    <ul class="partners">
+      <li>Régie Perret &amp; Fils</li>
+      <li>Atelier Vionnet architectes</li>
+      <li>Bureau d’ingénieurs Ducrey SA</li>
+      <li>Sablière du Léman</li>
+      <li>Échafaudages Marti</li>
+      <li>Ferblanterie Grognuz</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 14 — devis ----------------------------------------------------------- -->
+<section class="band" id="devis" style="background:#F2F1EE">
+  <div class="shell">
+    <div class="quote-grid">
+      <div>
+        <p class="eyebrow">Devis</p>
+        <h2>Décrivez votre chantier</h2>
+        <p class="lede">
+          Plus vous êtes précis, plus notre première estimation le sera. Réponse
+          sous deux jours ouvrables, visite technique sous cinq jours.
+        </p>
+        <p class="lede" style="margin-bottom:0">
+          Vous préférez le téléphone ?<br>
+          <a href="tel:+41216340712" class="mono" style="color:var(--ink);font-size:19px">+41 21 634 07 12</a>
+        </p>
+      </div>
+
+      <form class="quote" id="quote-form" novalidate>
+        <div>
+          <label for="q-type">Type de travaux</label>
+          <select id="q-type" name="type">
+            <option>Rénovation de façade</option>
+            <option>Gros œuvre / construction neuve</option>
+            <option>Transformation, ouverture de mur</option>
+            <option>Autre / je ne sais pas encore</option>
+          </select>
+        </div>
+        <div>
+          <label for="q-commune">Commune du chantier</label>
+          <input id="q-commune" name="commune" type="text" placeholder="Morges">
+        </div>
+        <div>
+          <label for="q-surface">Surface approximative</label>
+          <input id="q-surface" name="surface" type="text" inputmode="numeric" placeholder="840 m²">
+          <p class="hint">Même une estimation grossière nous aide.</p>
+        </div>
+        <div>
+          <label for="q-delai">Démarrage souhaité</label>
+          <select id="q-delai" name="delai">
+            <option>Dès que possible</option>
+            <option>Dans les trois mois</option>
+            <option>Cette année</option>
+            <option>Je me renseigne</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="q-desc">Décrivez la situation</label>
+          <textarea id="q-desc" name="description" placeholder="Le crépi se décolle sur la façade nord, des fissures apparaissent au-dessus des fenêtres…"></textarea>
+        </div>
+        <div class="full">
+          <label for="q-photos">Photos de l’existant</label>
+          <input id="q-photos" name="photos" type="file" accept="image/*" multiple>
+          <p class="hint">Deux ou trois photos suffisent à cadrer un premier chiffrage.</p>
+        </div>
+        <div>
+          <label for="q-nom">Nom</label>
+          <input id="q-nom" name="nom" type="text" autocomplete="name">
+        </div>
+        <div>
+          <label for="q-tel">Téléphone</label>
+          <input id="q-tel" name="tel" type="tel" autocomplete="tel" placeholder="+41 79 000 00 00">
+        </div>
+        <div class="full">
+          <label for="q-email">E-mail</label>
+          <input id="q-email" name="email" type="email" autocomplete="email">
+        </div>
+        <div class="full">
+          <button class="btn" type="submit">Envoyer ma demande</button>
+        </div>
+        <p class="form-status" id="quote-status" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 15 — pied de page ---------------------------------------------------- -->
+<footer class="foot">
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <h3>Rossi Maçonnerie SA</h3>
+        <p style="margin:0 0 10px">
+          Route de Cossonay 42<br>1020 Renens VD
+        </p>
+        <p class="mono" style="margin:0; font-size:13px">
+          CHE-123.456.789 TVA<br>
+          <a href="tel:+41216340712">+41 21 634 07 12</a><br>
+          <a href="mailto:contact@rossi-maconnerie.ch">contact@rossi-maconnerie.ch</a>
+        </p>
+      </div>
+      <div>
+        <h3>Le site</h3>
+        <ul>
+          <li><a href="#prestations">Prestations</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+          <li><a href="#zone">Zone d’intervention</a></li>
+          <li><a href="#emplois">Emplois</a></li>
+          <li><a href="#devis">Demander un devis</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Informations légales</h3>
+        <ul>
+          <li><a href="#mentions">Mentions légales</a></li>
+          <li><a href="#lpd">Protection des données</a></li>
+          <li><a href="#cgv">Conditions générales</a></li>
+          <li><a href="#cookies">Gestion des cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Rossi Maçonnerie SA — entreprise fictive, maquette de démonstration.</span>
+      <span>Horaires : lu–ve 7 h – 17 h</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Annexe : correspondance avec le schéma -------------------------------- -->
+<section class="band annex" id="annexe">
+  <div class="shell">
+    <p class="eyebrow">Annexe technique</p>
+    <h2>Les quinze blocs de cette page</h2>
+    <p class="lede">
+      Dans l’ordre d’apparition, avec la valeur de <code>sections.type</code> correspondante.
+      Les blocs marqués sont ceux que les trois premières maquettes n’avaient pas.
+    </p>
+    <div class="scroll-x">
+      <table>
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">Bloc</th><th scope="col">sections.type</th><th scope="col">Ce que l’administrateur saisit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>01</td><td>En-tête et navigation</td><td><code>header</code></td><td>Raison sociale, entrées de menu, téléphone</td></tr>
+          <tr><td>02</td><td>Accroche</td><td><code>hero</code></td><td>Titre, paragraphe, qualification, deux boutons</td></tr>
+          <tr><td>03</td><td>Chiffres clés<span class="new-badge">nouveau</span></td><td><code>key_figures</code></td><td>Quatre paires valeur / libellé</td></tr>
+          <tr><td>04</td><td>Prestations</td><td><code>services</code></td><td>Trois à six prestations, prix indicatif facultatif</td></tr>
+          <tr><td>05</td><td>Chantier avant/après</td><td><code>projects_gallery</code></td><td>Rien : alimenté par les chantiers publiés</td></tr>
+          <tr><td>06</td><td>Qualifications<span class="new-badge">nouveau</span></td><td><code>credentials</code></td><td>Titre, description, logo facultatif</td></tr>
+          <tr><td>07</td><td>Zone d’intervention<span class="new-badge">nouveau</span></td><td><code>service_area</code></td><td>Rayon, commune de référence, liste de communes</td></tr>
+          <tr><td>08</td><td>Équipe<span class="new-badge">nouveau</span></td><td><code>team</code></td><td>Nom, fonction, qualification, photo facultative</td></tr>
+          <tr><td>09</td><td>Financement<span class="new-badge">nouveau</span></td><td><code>subsidies</code></td><td>Titre, texte, liste d’étapes</td></tr>
+          <tr><td>10</td><td>Avis clients</td><td><code>testimonials</code></td><td>Citation, signature, note sur cinq</td></tr>
+          <tr><td>11</td><td>Questions fréquentes<span class="new-badge">nouveau</span></td><td><code>faq</code></td><td>Paires question / réponse, ordre libre</td></tr>
+          <tr><td>12</td><td>Emplois et apprentissage<span class="new-badge">nouveau</span></td><td><code>jobs</code></td><td>Intitulé, taux, lieu, description</td></tr>
+          <tr><td>13</td><td>Partenaires<span class="new-badge">nouveau</span></td><td><code>partners</code></td><td>Noms, logos facultatifs</td></tr>
+          <tr><td>14</td><td>Demande de devis<span class="new-badge">nouveau</span></td><td><code>quote_form</code></td><td>Champs activés, options de la liste « type de travaux »</td></tr>
+          <tr><td>15</td><td>Pied de page et mentions</td><td><code>footer</code></td><td>Adresse, TVA, horaires, liens légaux</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lede" style="margin:22px 0 0">
+      Sept types nouveaux, et toujours aucune migration à écrire : c’est précisément
+      ce que permet le <code>content</code> en JSONB. Ce qui reste à faire au jalon 2,
+      c’est le schéma de formulaire de chacun — et la validation applicative, puisque
+      Postgres ne vérifiera rien.
+    </p>
+  </div>
+</section>
+
+<script>
+// Comparateur avant/après — input[type=range] natif, donc utilisable au clavier.
+for (const box of document.querySelectorAll('[data-compare]')) {
+  const range = box.querySelector('input[type="range"]');
+  const clip = box.querySelector('[data-clip]');
+  const handle = box.querySelector('[data-handle]');
+  const paint = () => {
+    const v = Number(range.value);
+    clip.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)';
+    handle.style.left = v + '%';
+  };
+  range.addEventListener('input', paint);
+  paint();
+}
+
+// Le formulaire est une maquette : rien n'est envoyé, et on le dit franchement.
+const form = document.getElementById('quote-form');
+const status = document.getElementById('quote-status');
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  status.textContent =
+    'Maquette de démonstration : ce formulaire n’envoie aucune donnée. ' +
+    'Dans la plateforme, la demande créerait une ligne dans la table leads du tenant.';
+  status.hidden = false;
+  status.focus?.();
+});
+</script>
+
+</body>
+</html>
