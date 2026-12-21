@@ -254,6 +254,31 @@ Côté financement participatif et fiscalité, la séquence logique se déroule 
 | RaiseNow (+ TWINT) | 2,5 % + CHF 0.25 (formulaire), 1,8 % (TWINT) ⚠ | Dons récurrents sur le site de l'association | [moneyland](https://moneyland.ch/en/donations-payment-types-fees-switzerland) |
 | GoFundMe | Pas de frais de plateforme ; 2,9 % + USD 0.30 par don | Collecte ponctuelle, peu d'ancrage local | [GoFundMe](https://gofundme.com/c/pricing) |
 
+## Variante : le logiciel appartient à la fondation, qui salarie un développeur
+
+Si « Math for You » appartient à la structure elle-même (une fondation) et qu'elle rémunère un employé pour le développement et la maintenance, l'analyse change sur trois points. Les sources de cette section sont des extraits de recherche, pas les textes officiels (ge.ch et admin.ch étaient bloqués) : **à faire confirmer par un fiscaliste ou par l'AFC Genève**.
+
+### Ce qui s'améliore
+
+- **Plus de subvention indirecte à une entreprise.** Les dons ne servent plus à acheter des licences à un éditeur privé : le principal frein décrit plus haut (conflit d'intérêts, « projets économiques » exclus, intérêts privés) disparaît en grande partie, et l'exonération fiscale devient plus simple à défendre.
+- **De nouvelles portes s'ouvrent**, car le projet devient le développement d'un outil numérique d'intérêt public :
+  - **Hasler Stiftung** : elle exige que l'informatique soit au cœur du projet, ce qui devient le cas. Petits projets jusqu'à CHF 50 000, soutiens jusqu'à CHF 10 000 ; elle demande un ancrage dans le système éducatif suisse et une compétence didactique dans l'équipe ([Hasler, small projects](https://haslerstiftung.ch/en/what-the-hasler-foundation-supports/open-support/support-funding-up-to-chf-10000/)).
+  - **G'innove** (Ville de Genève, innovation sociétale) : soutien possible 2 à 3 années de suite ([G'innove](https://www.geneve.ch/themes/durabilite/programme-innove)).
+  - **Projets d'importance nationale du SEM** : ils visent les projets innovants, à impact vérifiable et applicables à large échelle ([SEM, innovation](https://www.sem.admin.ch/sem/fr/home/integration-einbuergerung/innovation.html)).
+
+### Ce qui devient plus difficile : le salaire
+
+- Un salaire de développement et de maintenance relève des **frais de fonctionnement**, que beaucoup de bailleurs excluent : l'Ernst Göhner Stiftung explicitement ([EGS, directives](https://www.ernst-goehner-stiftung.ch/fileadmin/user_upload/ernst-goehner-stiftung/Downloads/Richtlinien_DE/EGS_Richtlinien_Soziales_DE.pdf)), la Fondation UBS ne verse que des dons ponctuels liés à un projet, la Loterie Romande ne couvre pas les déficits.
+- **Solution : découper le travail en projets à durée limitée**, par exemple « version en arabe, tigrigna et ukrainien », « mode parents », « pilote évalué avec la Croix-Rouge genevoise ». Les heures de développement deviennent alors un coût de projet, finançable.
+- **La maintenance courante restera à couvrir autrement** : dons libres, subventions récurrentes (BIC, communes) ou vente de licences à des écoles. Une entité exonérée peut exercer une activité lucrative accessoire, mais l'administration l'admet de façon restrictive ([UNIGE, activité lucrative accessoire](https://unige.ch/philanthropie/download_file/view/152/403) ; [AFC, circulaire n° 12](https://www.estv.admin.ch/dam/estv/fr/dokumente/dbst/kreisschreiben/dbst-ks-w95-012-fr.pdf.download.pdf/dbst-ks-w95-012-fr.pdf)) : à faire valider par l'AFC Genève avant de vendre quoi que ce soit.
+- **Dépendance à une seule personne** : les bailleurs jugent la pérennité. Le code doit être stocké chez la fondation, documenté, avec une solution de remplacement (second développeur ou prestataire).
+
+### Trois points à verrouiller
+
+1. **Transfert de propriété du logiciel existant.** Un contrat écrit de cession des droits est nécessaire, de préférence une donation ; en cas de vente, le prix doit être justifié. Pour le code écrit ensuite par l'employé dans le cadre de son travail, l'art. 17 LDA donne à l'employeur les droits exclusifs d'utilisation, le droit moral restant à l'auteur ([Chancellerie fédérale, guide licences OSS](https://www.bk.admin.ch/dam/bk/fr/dokumente/dti/themen/OSS/Em002-3%20Guide%20Licences%20OSS.pdf.download.pdf/Em002-3_Guide_Licences_OSS.pdf) ; [LDA art. 17](https://droit-bilingue.ch/fr-en/2/23/231.1-17-21.html)). Une clause explicite dans le contrat de travail reste recommandée.
+2. **Pas de développeur salarié avec droit de vote au conseil de fondation.** À Genève, le bénévolat des membres du conseil reste le principe ; le guide de l'AFC exclut une fonction exécutive rémunérée au sein du conseil, sauf avec voix consultative, et propose une clause statutaire en ce sens ([ge.ch, exonération](https://www.ge.ch/dossier/geneve-philanthropie/pratique/exoneration-fiscale-institutions-droit-prive-cause-utilite-publique) ; [Walder Wyss, déc. 2025](https://www.walderwyss.com/assets/content/publications/251201_Newsletter-219_FR_2025-12-03-072315_inkl.pdf)). Aucune règle écrite sur un salaire « conforme au marché » n'a été trouvée ; un salaire raisonnable et documenté évite toutefois des doutes sur le désintéressement (déduction, à confirmer).
+3. **Une fondation est plus lourde qu'une association** : elle est placée sous surveillance (ASFIP à Genève) et doit en principe désigner un organe de révision (art. 83b CC). Ce contrôle a un avantage : c'est précisément le rapport que la Loterie Romande exige.
+
 ## Noms à ne pas citer et points à revérifier
 
 Certains noms de la liste de départ, ou apparus pendant la recherche, **n'ont pas pu être vérifiés ou se sont révélés faux**. Ils ne doivent pas figurer dans un dossier sans vérification préalable.
